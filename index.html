@@ -80,7 +80,11 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .shot figcaption,.boards figcaption{font-size:13px;color:var(--soft);margin-top:6px}
 .boards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
 .boards figure{margin:0;background:var(--card);border-radius:14px;padding:10px}
-@media(max-width:900px){.boards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ranks{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:28px;align-items:start}
+.ranks figure{margin:0;background:var(--card);border-radius:14px;padding:10px}
+.ranks img{width:100%;height:auto;image-rendering:pixelated;border-radius:6px;display:block}
+.ranks figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+@media(max-width:900px){.boards{grid-template-columns:repeat(2,minmax(0,1fr))}.ranks{grid-template-columns:repeat(2,minmax(0,1fr))}.ranks>div{grid-column:1/-1}}
 .chats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .chats figure{margin:0;background:var(--card);border-radius:14px;padding:10px}
 .chats figure:first-child{grid-row:span 2;display:flex;flex-direction:column;justify-content:center}
@@ -303,6 +307,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
       <figure><img src="img/games/records.png" alt="Hall of Records page with all-time bests" loading="lazy" width="320" height="288"><figcaption><b>Hall of Records</b>: the all-time bests, even the most players online at once</figcaption></figure>
     </div>
     <p class="note">Other boards: Lazor Ball (monthly, 10 / 5 / 1), Tower Defense (monthly, top 5 win 50 down to 10), the Rhythm Game (weekly, #1 on each song wins a token) and the Game Corner cabinets.</p>
+    <div class="ranks">
+      <div>
+        <h2>World Rankings</h2>
+        <p>The big one: every trainer who has ever played online, ranked by one all-time score. Nearly everything you do counts:</p>
+        <ul>
+          <li>Server Tokens, and every Pokémon you've seen and caught</li>
+          <li>PvP wins (<b>+2</b>) and losses (<b>&minus;1</b>), shown as <span style="color:#e06a6a">losses</span> / <span style="color:#5cc46a">wins</span> next to each name</li>
+          <li>Mythical battles, World Bosses, mini bosses (shinies count double) and creepypasta kills</li>
+          <li>Every different card in your collection, rare holo pulls, and every character look you own</li>
+        </ul>
+        <p class="note">Your own row lights up gold. Over 280 trainers and counting... where are you?</p>
+      </div>
+      <figure><img src="img/games/ranks_top.png" alt="Top of the World Rankings" loading="lazy" width="320" height="288"><figcaption>The top of the board</figcaption></figure>
+      <figure><img src="img/games/ranks_bottom.png" alt="Bottom of the World Rankings" loading="lazy" width="320" height="288"><figcaption>...and the bottom. Everyone starts somewhere</figcaption></figure>
+    </div>
   </div></div>
   <div class="band sect"><div class="wrap split">
     <div>
