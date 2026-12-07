@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echoes of Johto Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap">
+<style>
+/* VOICE everyday fan wiki, a little spooky: friendly reference with a haunted streak
+   IDEA a Pokégear-style handbook for a GBC adventure, with a night route across the top
+   PICTURE a night route band where the blood bosses walk past in their real overworld sprites
+   COLOUR night route blue-black band; page white / ink at night; crystal blue for links, blood red for bosses & secrets, ghost lilac support
+   TYPE Pixelify Sans for headings (GBC lettering) + Nunito Sans for reading
+   LAYOUT route band + tabs across the top; each tab a stack of full-width sections, cards in auto-fit grids; phone stacks to one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#17151d,#ebe8f2);--soft:light-dark(#5b5866,#a9a5b6);--line:light-dark(#e3e1ea,#262836);--card:light-dark(#f5f4f9,#171a24);--blue:light-dark(#1f5fc9,#7fb0ff);--blood:light-dark(#b0102c,#ff5a6e);--lilac:light-dark(#6a4fb3,#b9a3ff);--chip:light-dark(#ecebf3,#22252f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{font-family:"Pixelify Sans","Nunito Sans",sans-serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+.band{padding:clamp(26px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.route{position:relative;height:clamp(230px,30vw,320px);overflow:hidden;background:linear-gradient(#0b0f24 0%,#1b1f45 58%,#2b2350 74%);color:#fff}
+.route .moon{position:absolute;right:9%;top:28px;width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fff4f0 0 40%,#ffc7c9 70%,#e27a86);box-shadow:0 0 48px #ff6f7f66}
+.route .stars{position:absolute;inset:0 0 40% 0}
+.route .hills{position:absolute;left:0;right:0;bottom:56px;height:90px}
+.route .grass{position:absolute;left:0;right:0;bottom:0;height:72px;background:repeating-linear-gradient(90deg,#173a2c 0 8px,#1c4634 8px 16px);border-top:4px solid #2a5e45}
+.route .title{position:absolute;left:max(5vw,16px);top:clamp(20px,4vw,40px);z-index:3}
+.route .title h1{font-size:clamp(34px,5.4vw,60px);color:#fff;text-shadow:3px 3px 0 #7b1024}
+.route .title p{color:#d9d4ff;margin:6px 0 0;font-weight:700;max-width:34ch}
+.lane{position:absolute;left:0;right:0;height:80px}
+.walker{position:absolute;left:-90px;animation:cross linear infinite}
+.spr{display:block;image-rendering:pixelated;background-repeat:no-repeat;background-size:400% 400%;animation:frames .6s steps(4) infinite}
+@keyframes frames{from{background-position-x:0%}to{background-position-x:133.333%}}
+@keyframes cross{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 180px))}}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;flex-wrap:wrap;gap:6px;padding:10px max(5vw,16px)}
+nav.tabs a{font:700 17px "Pixelify Sans",sans-serif;text-decoration:none;color:var(--ink);padding:10px 16px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+nav.tabs a:hover{background:var(--chip)}
+nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav.tabs a.sec[aria-current=page]{background:var(--blood);color:#fff}
+.page{display:none}
+.page.on{display:block}
+.lead{font-size:18px;color:var(--soft);max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px;margin:22px 0 6px}
+.stat{background:var(--card);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font:700 clamp(28px,3.4vw,38px)/1 "Pixelify Sans",sans-serif;color:var(--blue)}
+.stat span{font-size:14px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:18px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card ul{margin:0 0 10px;padding-left:20px}
+.card li{margin:3px 0}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--chip);color:var(--soft);margin:0 4px 6px 0}
+.tag.r{background:color-mix(in srgb,var(--blood) 16%,transparent);color:var(--blood)}
+.tag.l{background:color-mix(in srgb,var(--lilac) 16%,transparent);color:var(--lilac)}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.sect{border-top:1px solid var(--line)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mons{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.mon{background:var(--card);border-radius:12px;padding:8px;text-align:center;font-size:14px;font-weight:700}
+.mon img{width:100%;max-width:112px;aspect-ratio:1;image-rendering:pixelated;display:block;margin:0 auto}
+.boss{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.boss .pics{display:flex;align-items:flex-end;gap:4px}
+.boss .pics img{width:84px;height:84px;image-rendering:pixelated}
+.skins{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.skins .spr{width:48px}
+.spoil{position:relative;cursor:pointer}
+.spoil .hide{filter:blur(9px);user-select:none;transition:filter .25s}
+.spoil.open .hide{filter:none;user-select:auto}
+.spoil:not(.open)::after{content:"Tap to reveal";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 16px "Pixelify Sans",sans-serif;background:var(--blood);color:#fff;padding:8px 14px;border-radius:10px;white-space:nowrap}
+.btn{font:700 16px "Nunito Sans",sans-serif;border:0;border-radius:10px;padding:11px 18px;min-height:44px;background:var(--blood);color:#fff;cursor:pointer}
+.btn:focus-visible,nav.tabs a:focus-visible,.spoil:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.note{font-size:14px;color:var(--soft)}
+footer{background:#0b0f24;color:#cfcbe0;font-size:14px}
+footer a{color:#a9c6ff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav.tabs a{padding:8px 11px;font-size:15px}.boss .pics img{width:64px;height:64px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft);font-weight:700}}
+@media(prefers-reduced-motion:reduce){.walker,.spr{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="route" aria-label="Blood bosses walking a night route">
+  <svg class="stars" id="stars" aria-hidden="true"></svg>
+  <div class="moon"></div>
+  <svg class="hills" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V52C90 20 170 18 260 44S420 70 520 36 700 6 820 40 1010 70 1200 30V90Z" fill="#141a3a"/><path d="M0 90V70C120 50 230 56 330 72S560 80 690 62 960 44 1200 68V90Z" fill="#10213a"/></svg>
+  <div class="title"><h1>Echoes of Johto Wiki</h1><p>Johto, Kanto, an online server, and things that walk the routes at night.</p></div>
+  <div class="grass"></div>
+  <div id="parade"></div>
+</header>
+
+<nav class="tabs" aria-label="Wiki sections"><div class="wrap">
+  <a href="#main">Main Game</a><a href="#online">Online</a><a href="#minigames">Minigames</a><a href="#bosses">Bosses</a><a href="#secrets" class="sec">Secrets</a>
+</div></nav>
+
+<main>
+<!-- ============================== MAIN GAME ============================== -->
+<section class="page" id="p-main">
+  <div class="band"><div class="wrap">
+    <h2>The main game</h2>
+    <p class="lead">Echoes of Johto is a free, fan-made adventure with Game Boy Color style graphics. Walk Johto and Kanto, earn 16 badges, and play online with everyone else on the server. Current version: 2.8.1.</p>
+    <div class="stats" id="stats"></div>
+    <p class="note">Playable in English, Spanish, German, French, Portuguese, Italian and Japanese (kana only, like the old games).</p>
+  </div></div>
+
+  <div class="band sect"><div class="wrap split">
+    <div>
+      <h2>Story</h2>
+      <p>It's the day you leave New Bark Town. Mom hands you your Pokégear, offers to keep your money in her bank, and keeps the wardrobe downstairs stocked with new looks. Over at Prof. Elm's lab you pick your first partner.</p>
+      <p>You aren't stuck with the usual three, though. Elm's aide has a couple of spares. An injured Pokémon outside could use your Potion. Someone just dropped off a not-so-well-trained one. And there's always the trash can.</p>
+      <p>Then Elm's lab gets broken into. The police ask about the red-haired kid you saw in Cherrygrove, and you're the one who gets to name them. Your rival swears they had nothing to do with it and challenges you to prove it. From there it's an errand to Mr. Pokémon's house, Prof. Oak, an Odd Egg, and the long road across two regions.</p>
+      <p>Stop home now and then. Mom and Elm have dinner together, and Elm always asks how many badges you've earned.</p>
+    </div>
+    <div class="card">
+      <h3>Places you'll visit</h3>
+      <ul>
+        <li>All of Johto: Bell Tower, Ruins of Alph, Whirl Islands, Ice Path, Lake of Rage, Dragon's Den, Mt. Mortar and Mt. Silver</li>
+        <li>All of Kanto, with seasonal tilesets that change through the year</li>
+        <li>The S.S. Aqua, the Team Rocket hideouts and the Radio Tower</li>
+        <li>The Battle Frontier, Safari Zone and Battle Tower</li>
+        <li>Card Gyms and a Card Elite Four for card duelists</li>
+        <li>A few places that aren't on any map (see <a href="#secrets">Secrets</a>)</li>
+      </ul>
+    </div>
+  </div></div>
+
+  <div class="band sect"><div class="wrap">
+    <h2>Gym challenge: 16 badges</h2>
+    <p>Eight Johto gyms, then eight in Kanto, then the Elite Four and Lance. Every leader can be refought, and each one has 15 stronger rematch teams.</p>
+    <div class="grid">
+      <div class="card scroll"><h3>Johto</h3><table class="stack"><thead><tr><th>Leader</th><th>Town</th><th>Badge</th></tr></thead><tbody id="johto"></tbody></table></div>
+      <div class="card scroll"><h3>Kanto</h3><table class="stack"><thead><tr><th>Leader</th><th>Town</th><th>Badge</th></tr></thead><tbody id="kanto"></tbody></table></div>
+    </div>
+    <p class="note" style="margin-top:12px">Elite Four: Will, Koga, Bruno and Karen, then Champion Lance. Beating them opens up some of the scarier things on the server.</p>
+  </div></div>
+
+  <div class="band sect"><div class="wrap split">
+    <div>
+      <h2>Trainers</h2>
+      <p>The game has <b>804 trainer teams</b> across <b>416 trainer classes</b>, counting gym rematches, the Rocket grunts, the rival's many teams and more than 100 trainers added along Kanto's roads in 2.8.</p>
+      <h2 style="margin-top:22px">Every generation</h2>
+      <p>All nine generations are in: <b>1,025 Pokémon</b> plus <b>its own originals</b> (glitch creepypastas, the Demon, Shadow Lugia and the blood bosses). Alolan, Galarian and other forms are here too. A Form Prism changes a Pokémon into one of its other forms at random.</p>
+      <div class="card scroll"><table><thead><tr><th>Gen</th><th class="n">Species</th><th style="width:60%"></th></tr></thead><tbody id="gens"></tbody></table></div>
+    </div>
+    <div>
+      <h2>Player looks by Bani</h2>
+      <p>There are <b>343 characters</b> to play as, and most of the player sprites were drawn by <b>Bani</b>. You start with a few, then earn more from events, wins, the Auction House and some very rare wishes. Change your look in the wardrobe at home.</p>
+      <div class="card"><div class="skins" id="skins"></div><p class="note" style="margin-top:10px">A handful of the looks, walking. The last few are earned from the ghosts.</p></div>
+      <div class="card" style="margin-top:14px">
+        <h3>Handy extras</h3>
+        <ul>
+          <li><b>Following Pokémon</b>: your lead walks behind you</li>
+          <li><b>Auto Battle</b> (Options): your follower fights wild Pokémon right on the map</li>
+          <li><b>Legendary Ride</b>, Exp. All, Form Prism, signature moves always known</li>
+          <li><b>Enemy HP</b> option, with big numbers shortened (250k)</li>
+          <li>Saves right after you catch something legendary</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============================== ONLINE ============================== -->
+<section class="page" id="p-online">
+  <div class="band"><div class="wrap">
+    <h2>Online</h2>
+    <p class="lead">While the game is online you share the world with everyone else: you see other players and their following Pokémon, chat, trade, fight together, and race each other to bosses. Server Tokens are the server's money.</p>
+    <div class="grid" style="margin-top:18px">
+      <div class="card"><h3>The SERVER menu</h3><p>Open Start &gt; SERVER for <b>Trade, Battle, Triad, Card Duel, Team Up</b> and <b>Chat</b>. You can also click any name in the chat to trade or challenge that player.</p></div>
+      <div class="card"><h3>Chat</h3><ul><li>Type <code>\help</code> or <code>\guide</code> for tips, and <code>\jackpot</code> to see the machine pots</li><li>Brag a holo card into chat; others can click it</li><li>Speech bubbles pop up over players and townsfolk</li><li>Admin and mod names have to prove who they are</li></ul></div>
+      <div class="card"><h3>Staying connected</h3><p>A dropped connection comes back on its own, and scores are kept and sent again until the server gets them. A daily login bonus waits each day.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band sect"><div class="wrap split">
+    <div>
+      <h2>PvP</h2>
+      <ul>
+        <li><b>Online battles</b> stay in sync on both screens, including status and PP</li>
+        <li><b>Tournaments</b>: city hosts run live brackets for 4 to 8 players, starting each Monday at server noon. Prizes are Mega Stones, super items or Pokémon Eggs</li>
+        <li><b>Battle Tower</b>: an endless climb with one opponent per door. Battles at Lv. 50 or Lv. 100 (three Pokémon, no items, no healing), plus Card Duels and Triad. Monthly boards pay 50 / 25 / 10 tokens and end on the first Saturday</li>
+        <li><b>Card duel win streak</b>: trade a streak for cards at the Prize Counter. It shows on your Trainer Card</li>
+        <li><b>Hall of Records</b> and <b>World Rankings</b> keep the all-time bests</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Team battles (2v2)</h2>
+      <p>Start &gt; SERVER &gt; <b>Team Up</b>, then pick a player on your map. Once they accept, any battle either of you starts becomes a co-op double battle, side by side.</p>
+      <p>If the leader goes through a door, the helper is pulled along after them. The helper can turn on <b>Follow the Leader</b> to walk right behind. If one of you drops out, the game plays their Pokémon until the battle ends.</p>
+    </div>
+  </div></div>
+
+  <div class="band sect"><div class="wrap">
+    <h2>Boss spawns</h2>
+    <div class="scroll card"><table class="stack"><thead><tr><th>Boss</th><th>How often</th><th>What happens</th><th>Prize</th></tr></thead><tbody id="spawns"></tbody></table></div>
+  </div></div>
+
+  <div class="band sect"><div class="wrap split">
+    <div>
+      <h2>Boss team-ups</h2>
+      <p>Bosses have <b>one shared HP bar</b> for the whole server. Every hit from every player counts, so a boss falls much faster when people pile on together.</p>
+      <ul>
+        <li>World and mini bosses: fight one at your own pace and watch the others' damage come in between your turns</li>
+        <li>Blood gods: when one touches a player, <b>everyone on the map</b> is pulled into the fight</li>
+        <li>Scavenger Hunts: the whole server searches for the hidden Shadow Pokémon together, then races to catch the boss that comes out</li>
+        <li>Team Up partners fight bosses side by side in doubles</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Ghost Guy &amp; Ghost Girl</h2>
+      <div class="skins" id="ghostskins" style="margin-bottom:10px"></div>
+      <p>Two ghostly trainers drift through walls all over Johto and Kanto. Start a chat line with <b>"Hey Ghost Guy"</b> or <b>"Hey Ghost Girl"</b> and they answer.</p>
+      <ul>
+        <li>Where Pokémon live, how they evolve, and what beats them</li>
+        <li>They fix what the blood bosses break</li>
+        <li>Who's That Pokémon quizzes, hide and seek, tag, and "catch me!"</li>
+        <li>Ghost Air flights across the map, fortunes, and a little shop</li>
+        <li>They join tournaments and Tag rounds when there aren't enough players</li>
+        <li>Bump into one to battle a Lv. 100 team</li>
+      </ul>
+      <p class="note">They remember who's nice to them. Be nice.</p>
+    </div>
+  </div></div>
+
+  <div class="band sect"><div class="wrap grid">
+    <div class="card"><h3>Trading &amp; shops</h3><p>Trade from the SERVER menu. Sell holo cards to players for tokens at the Player Market. The <b>Auction House</b> has outfits, items, card packs and plenty of hungry regulars bidding against you.</p></div>
+    <div class="card"><h3>Weekly weather</h3><p>Each week a fog rolls in somewhere. Tune the radio to <b>6.5 Haunted Forecast</b> to hear where. Station <b>13.5</b> has the update news.</p></div>
+    <div class="card"><h3>Professor requests</h3><p>Prof. Elm and Prof. Oak ask for certain Pokémon. Bring one for Server Tokens.</p></div>
+  </div></div>
+</section>
+
+<!-- ============================== MINIGAMES ============================== -->
+<section class="page" id="p-minigames">
+  <div class="band"><div class="wrap">
+    <h2>Minigames</h2>
+    <p class="lead">Plenty to do when you're not battling. Most of these keep online boards and pay Server Tokens.</p>
+    <div class="grid" style="margin-top:18px" id="games"></div>
+  </div></div>
+  <div class="band sect"><div class="wrap split">
+    <div>
+      <h2>Bug-Catching Contest, improved</h2>
+      <ul>
+        <li>An online board of everyone's best catch this month, one line per player</li>
+        <li>Each month runs from the 15th to the 14th. The top 3 win <b>10 / 5 / 1</b> Server Tokens</li>
+        <li>Your all-time best goes in the Hall of Records</li>
+        <li>The Lake of Rage Fishing Contest works the same way, and Mega Stones can turn up among its treasures</li>
+        <li>Losing isn't the end of the world... usually</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>The ghosts' games</h2>
+      <h3>Who's That Pokémon?</h3>
+      <p>Ask either ghost for a quiz. They describe a mystery Pokémon, and the first player to name it in chat wins.</p>
+      <h3>Hide and seek</h3>
+      <p>The ghost hides somewhere in the world, and the first player to walk into them finds them. They'll tell you which part of the map they're in if you ask nicely.</p>
+      <p class="note">They'll also play Tag, or chase you if you say "catch me".</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============================== BOSSES ============================== -->
+<section class="page" id="p-bosses">
+  <div class="band"><div class="wrap">
+    <h2>Bosses</h2>
+    <p class="lead">From glitchy creepypastas to blood-soaked legends. How to wake and beat the blood bosses is on the <a href="#secrets">Secrets</a> tab.</p>
+  </div></div>
+
+  <div class="band sect"><div class="wrap">
+    <h2>Creepypastas (glitch bosses)</h2>
+    <p>Invisible and can't be caught. One hides on a tile somewhere, and you step on it to start the fight. They show up about half as often as the world bosses and share a <b>500,000 HP</b> pool. You can fight each one once per appearance. Everyone who fought gets a Rare Candy, a Master Ball, an Exp. Candy, a battle item, a Battle Candy and 3 tokens. Whoever lands the last hit also gets a Mega Stone. There's a 1 in 1,000 chance of a Cursed Egg.</p>
+    <div class="mons" id="creepy"></div>
+    <p class="note" style="margin-top:10px">The <b>Demon</b> is a Ghost type made to hunt the creepypastas. It's said to hide in Bill's secret garden.</p>
+  </div></div>
+
+  <div class="band sect"><div class="wrap grid">
+    <div class="card"><h2>Regular bosses</h2><p><b>World Bosses</b>: Groudon, Kyogre, Rayquaza, Deoxys, Mewtwo, Articuno, Zapdos, Moltres, Dialga, Palkia, Giratina, Heatran and Regigigas. One appears every game-week at game noon. Only trainers whose in-game weekday matches can enter. They have 20,000 shared HP and can be caught once below 5%.</p><p><b>Mini Bosses</b>: Gen 1-2 Pokémon on Routes 29-46, at your own level. Up to 7 at once, and later routes have more HP. Shiny ones are worth +10 tokens.</p></div>
+    <div class="card"><h2>Mythicals</h2><p>A mythical hides somewhere every 30 minutes, with no announcement. The first to step on its tile gets the battle and 5 Server Tokens. Stuck? A hint costs 50 tokens.</p><p class="note" id="myth"></p></div>
+  </div></div>
+
+  <div class="band sect"><div class="wrap">
+    <h2>Blood bosses</h2>
+    <p>Blood-soaked legends that roam the overworld. Most of them can't be hurt by normal attacks, and some only show themselves to trainers who've earned it. Every one can be caught with a Blood Ball, crafted from a Blood Ball Top, Bottom and Shard that the bosses drop.</p>
+    <div class="grid" id="blood"></div>
+    <h3 style="margin-top:22px">The blood gods</h3>
+    <p>Sapusaur, Charcolt and Rainer take turns ruling the New Dimension, where AFK trainers sometimes end up. Each chases you its own way: a charge, a zigzag or a lunge. When one touches a player, everyone on the map is pulled into the fight. Throw balls on the map to stun it.</p>
+  </div></div>
+
+  <div class="band sect"><div class="wrap split">
+    <div>
+      <h2>Shadow bosses</h2>
+      <p>Start a <b>Scavenger Hunt</b> at the hunt NPC. Shadow Pokémon hide on the routes, in caves and forests, and the whole server hunts them. Find them all and <b>Shadow Lugia</b> flies out for 2 hours, and the first to catch it keeps it. On holidays a holiday Pokémon comes out instead.</p>
+      <p>The Ghost Girl brings two Shadow Pokémon to every battle.</p>
+      <div class="mons" id="shadows"></div>
+    </div>
+    <div>
+      <h2>The recolors</h2>
+      <p><b>58 Shadow looks</b> (Abra to Zapdos), each the dark recolor a Shadow Pokémon wears. There are also the blood recolors, holiday looks like the Halloween Abra and Absol, and the ghosts' own outfits.</p>
+      <div class="card"><h3>Ghost Guy's team</h3><p>Lv. 100, five fully evolved Ghost and Dark types picked fresh each battle, led by a glitch creepypasta. At night he sometimes goes <b>Super</b>.</p>
+      <h3>Ghost Girl's team</h3><p>The same kind of team, with two of them turned Shadow. If she's mad at you, one is a blood Pokémon and she wears her red look.</p>
+      <p class="note">Beating either gives 3 tokens, a creepypasta prize bag and a tiny chance at a Form Prism (once an hour).</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============================== SECRETS ============================== -->
+<section class="page" id="p-secrets">
+  <div class="band"><div class="wrap">
+    <h2>Secrets</h2>
+    <p class="lead">Spoilers below. Each box stays blurred until you tap it.</p>
+    <button class="btn" id="revealAll" type="button">Reveal everything</button>
+  </div></div>
+
+  <div class="band sect"><div class="wrap">
+    <h2>Hidden places</h2>
+    <div class="grid" id="areas"></div>
+  </div></div>
+
+  <div class="band sect"><div class="wrap split">
+    <div>
+      <h2>The ghosts' shop, freebies &amp; hints</h2>
+      <div class="card spoil" tabindex="0"><div class="hide">
+        <p>Ask <b>"Hey Ghost Guy, can you sell me stuff?"</b> and he floats over and opens his shop. Each ghost stocks 4 or 5 discounted items that change every hour. Now and then the stock includes a <b>Master Ball</b>, a <b>Blood Ball</b> or a Blood Ball part. On holidays the discount gets bigger.</p>
+        <p><b>Free item</b>: ask politely, like "can I have a free item please", and you get one an hour. Demanding gifts or money only annoys them.</p>
+        <p><b>Hints</b>: ask the ghosts how to summon a blood boss, or when one comes back. They know. Ghost Girl knows a secret about Blood Gengar that Ghost Guy won't tell.</p>
+        <p><b>Don't insult them.</b> Ignore their demands after that and you'll do two minutes in the Ghost Prison. There's a tree in there worth headbutting.</p>
+      </div></div>
+    </div>
+    <div>
+      <h2>The TV in New Bark</h2>
+      <div class="card spoil" tabindex="0"><div class="hide">
+        <p>The TV in Prof. Elm's house in New Bark Town asks <b>"Watch a movie?"</b> Say yes for <b>Chapter 1</b>: a grandpa takes his grandson fishing at his secret spot... and the kid throws the purple ball he got for his birthday at a Magikarp.</p>
+        <p class="note">Somebody's dad is not going to be happy.</p>
+      </div></div>
+      <h2 style="margin-top:22px">Other little secrets</h2>
+      <div class="card spoil" tabindex="0"><div class="hide"><ul>
+        <li>The <b>Exp. All</b> hides inside a very rare Ditto. Most Ditto are wearing someone else's face.</li>
+        <li>Once in a rare while a <b>footprint</b> shows up in the grass. Take a closer look.</li>
+        <li>Challenge <b>InTheLight</b> to a card duel and beat his real deck for a Revelation pack.</li>
+        <li>A Rhythm Game <b>Full Combo</b> may wake something.</li>
+        <li>Beat the Ghost Girl 1, 5, 10 and 20 times to unlock her four looks. Beat the Ghost Guy once for Ghost Admin and 10 times for Ghost Mod.</li>
+      </ul></div></div>
+    </div>
+  </div></div>
+
+  <div class="band sect"><div class="wrap">
+    <h2>Blood Jirachi's wishes</h2>
+    <div class="card spoil" tabindex="0"><div class="hide">
+      <p>Catch Blood Jirachi and choose <b>Wish</b> from the party menu. Each wish is one of:</p>
+      <div class="grid" id="wishes" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))"></div>
+      <p class="note" style="margin-top:10px">A wish that can't happen right now isn't used up. He won't leave you alone with no one by your side, so keep another Pokémon in your party for the last wish.</p>
+    </div></div>
+  </div></div>
+
+  <div class="band sect"><div class="wrap">
+    <h2>How to summon &amp; beat the blood bosses</h2>
+    <div class="card scroll spoil" tabindex="0"><div class="hide"><table class="stack"><thead><tr><th>Boss</th><th>What wakes it</th><th>What hurts it</th></tr></thead><tbody id="howto"></tbody></table>
+    <p class="note" style="margin-top:10px">One more blood boss walks only under a very particular moon. Ask the ghosts...</p></div></div>
+  </div></div>
+
+  <div class="band sect"><div class="wrap">
+    <h2>Prizes</h2>
+    <div class="grid">
+      <div class="card spoil" tabindex="0"><div class="hide"><h3>Jackpot machines</h3>
+        <p>There are 10 machines, and their pots are built up by everyone's spins, from 500 up to 99,999 Coins. <b>Red 777</b> wins the whole pot. On a paid jackpot there's a <b>20% chance</b> of a legendary item as well: a Plate, a Drive, a Gracidea, the Griseous Orb, the Adamant Crystal or Lustrous Globe, DNA Splicers, the Reveal Glass, the Prison Bottle, a Zygarde Cube, the N-Solarizer or N-Lunarizer, the Rusted Sword or Shield, or the Reins of Unity.</p>
+        <p>Blue 777 pays 777 Coins. After a jackpot, the next 10 spins on machine 1 can land Master Balls. Machines 7 and 8 have card packs and holo cards on their reels.</p>
+      </div></div>
+      <div class="card spoil" tabindex="0"><div class="hide"><h3>Blood boss drops</h3>
+        <p>Everyone who fought gets one item from the boss's own list, plus a chance at each Blood Ball piece (Top 20%, Bottom 20%, Shard 5%). Highlights:</p>
+        <ul><li>Blood Groudon: Red Orb · Blood Kyogre: Blue Orb</li><li>Blacktose: Soul Dew</li><li>Blood Jirachi: Star Pieces, Stardust, Rare Candy</li><li>Blood Rayquaza: up to 3 Rare Candy</li><li>Blood gods: a Blood Shard, 10 tokens and a 1% glitch Egg</li></ul>
+      </div></div>
+      <div class="card spoil" tabindex="0"><div class="hide"><h3>Other boss prizes</h3>
+        <ul><li>Creepypastas: Rare Candy, Master Ball, Exp. Candy, battle item, Battle Candy, 3 tokens. The last hit adds a Mega Stone. 1/1000 Cursed Egg</li><li>Ghosts: 3 tokens, the same prize bag, 1% Form Prism. Beating Super Ghost Guy adds Stardust</li><li>Finishing a Scavenger Hunt makes the next mythical or legendary boss a guaranteed shiny</li><li>Tag winner: 3 tokens and a Mega Stone</li></ul>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============================== CREDITS ============================== -->
+<section class="page" id="p-credits">
+  <div class="band"><div class="wrap split">
+    <div>
+      <h2>Credits</h2>
+      <p class="lead">Echoes of Johto is made by <b>InTheLight</b>, with help from a lot of people.</p>
+      <div class="card"><h3>Framework</h3><p>Built on <b>Pokémon Essentials v21.1</b> (Maruno, Flameguru, Poccil and the Essentials contributors), with a GBC-style starter kit. Maps remade by <b>Wizz</b> ("Lots Of Maps").</p></div>
+      <div class="card" style="margin-top:14px"><h3>Art</h3><ul>
+        <li><b>Bani</b>: most of the player character sprites</li>
+        <li><b>Genosii</b> and <b>leafall</b>: MissingNo. and the creepypastas</li>
+        <li><b>MegamanOmega</b> and <b>Shockslayer</b>: following Pokémon sprites</li>
+        <li>Pizza, NeoXaivus, Majicus and every sprite artist who wasn't named</li></ul></div>
+    </div>
+    <div>
+      <div class="card"><h3>Resources</h3><ul>
+        <li>Delta Speed Up: Mashirosakura</li><li>Triple Triad booster packs: FL</li><li>Overworld encounters: derFischae</li><li>Music: LightTheInn / InTheLight</li>
+        <li>Essentials: Xave, Rique, Rad Fighter, Dyno, Caruban, taynathon and many others</li></ul></div>
+      <div class="card" style="margin-top:14px"><h3>Testers &amp; mods</h3><p>PlipTheFoxDad, JCRogue, and the mods Tsune, Deltaray, Plip and Apinhos. Plus everyone who plays and reports bugs.</p></div>
+      <div class="card" style="margin-top:14px"><h3>Not affiliated</h3><p>Echoes of Johto is a free, non-profit fan game. Pokémon and all related names and characters are trademarks of Nintendo, Game Freak, Creatures Inc. and The Pokémon Company. This project isn't endorsed by or connected to them, and no copyright infringement is intended. The game is never sold.</p></div>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <span>Echoes of Johto Wiki · a free, non-profit fan project, not affiliated with Nintendo, Game Freak or The Pokémon Company.</span>
+  <a href="#credits">Credits &amp; disclaimer</a>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const spr = (src, w, row) => `<span class="spr" data-src="${src}" style="width:${w}px;background-image:url('${src}');background-position-y:${row * 33.333}%"></span>`;
+
+// route parade: blood bosses walking right (row 2 of an RMXP sheet)
+const walkers = ['BLOODRAYQUAZA','BLOODGROUDON','BLOODMEWTWO','BLOODGENGAR','BLOODLUGIA','BLOODKYOGRE','BLOODDARKRAI','BLACKTOSE','BLOODSUICUNE','BLOODCELEBI','BLOODHOOH','BLOODJIRACHI','BLOODDEOXYS','BLOODCRESSELIA','BLOODMELOETTA'];
+const lanes = [{b:6,s:64,t:26},{b:30,s:54,t:34}];
+$('parade').innerHTML = walkers.map((w, i) => {
+  const L = lanes[i % 2], dur = L.t + (i % 3) * 4, delay = -(i * dur / walkers.length) * 2.1;
+  return `<div class="walker" style="bottom:${L.b}px;animation-duration:${dur}s;animation-delay:${delay.toFixed(1)}s;z-index:${2 - i % 2}">${spr('img/walk/' + w + '.png', L.s, 2)}</div>`;
+}).join('');
+{ let s = 7, h = ''; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < 70; i++) h += `<rect x="${(r() * 100).toFixed(2)}%" y="${(r() * 100).toFixed(2)}%" width="2" height="2" fill="#fff" opacity="${(.3 + r() * .6).toFixed(2)}"/>`;
+  $('stars').innerHTML = h; }
+
+// stats
+$('stats').innerHTML = [['16','badges'],['1,025+','Pokémon from all 9 gens, plus originals'],['804','trainer teams'],['343','player looks'],['17','blood bosses']]
+  .map(([n, t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join('');
+
+const row = a => `<tr>${a.map((c, i) => `<td>${c}</td>`).join('')}</tr>`;
+$('johto').innerHTML = [['Falkner','Violet City','Zephyr'],['Bugsy','Azalea Town','Hive'],['Whitney','Goldenrod City','Plain'],['Morty','Ecruteak City','Fog'],['Chuck','Cianwood City','Storm'],['Jasmine','Olivine City','Mineral'],['Pryce','Mahogany Town','Glacier'],['Clair','Blackthorn City','Rising']].map(row).join('');
+$('kanto').innerHTML = [['Brock','Pewter City','Boulder'],['Misty','Cerulean City','Cascade'],['Lt. Surge','Vermilion City','Thunder'],['Erika','Celadon City','Rainbow'],['Janine','Fuchsia City','Soul'],['Sabrina','Saffron City','Marsh'],['Blaine','Cinnabar Island','Volcano'],['Blue','Viridian City','Earth']].map(row).join('');
+
+const gens = [151,101,135,107,156,72,88,96,148], gmax = Math.max(...gens);
+$('gens').innerHTML = gens.map((n, i) => `<tr><td>Gen ${i + 1}${i === 8 ? ' + originals' : ''}</td><td class="n">${n}</td><td><div style="height:10px;border-radius:5px;width:${(n / gmax * 100).toFixed(1)}%;background:${i === 8 ? 'var(--lilac)' : 'var(--blue)'}"></div></td></tr>`).join('');
+
+$('skins').innerHTML = ['1','21','41','61','81','101','121','141','161','181','201','221','241','261','281','301','336','316','GHOSTGIRL4','GHOSTGIRL3']
+  .map(n => spr(`img/skin/trainer_POKEMONTRAINER_${n}.png`, 44, 0)).join('');
+$('ghostskins').innerHTML = ['305','SUPERGHOST','GHOSTGIRL2','GHOSTGIRL3'].map(n => spr(`img/skin/trainer_POKEMONTRAINER_${n}.png`, 52, 0)).join('');
+
+// spawns table
+$('spawns').innerHTML = [
+  ['World Boss','Once a game-week, at game noon','A big legendary appears on a route. Only trainers on that weekday can join. 20,000 shared HP, catchable under 5%','1 token + the catch'],
+  ['Mini Boss','About one a day, lasts a week','A Gen 1-2 Pokémon guards Routes 29-46 at your level. Up to 7 at once','Tokens (+10 if shiny)'],
+  ['Mythical','Every 30 minutes','Hidden on a tile, no announcement. The first player to step on it gets the fight','5 tokens'],
+  ['Creepypasta','About half as often as World Bosses','Invisible glitch boss with 500,000 shared HP','Prize bag + 3 tokens'],
+  ['Shiny spawns','Now and then','Shiny Pokémon turn up on the overworld','The shiny'],
+  ['Scavenger Hunt','When a player starts one','Find every hidden Shadow Pokémon together, then race to catch Shadow Lugia','Shiny boost + prize bag'],
+  ['Blood bosses','Each has its own rules','Roam the overworld, wreck things, and hunt each other','Drops + Blood Ball parts']
+].map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
+
+// minigames
+$('games').innerHTML = [
+  ['Game Corner','Card tables and machines for Coins. Hold A to auto-play the machines. The counter buys Coins back for money, and the crowd never stops talking.'],
+  ['Jackpot Machines','Ten machines whose pots are built up by every player on the server. Line up the lucky sevens and it\'s yours. Type \\jackpot in chat to see the pots.'],
+  ['Card Slots','A machine with card reels. Climb 4 levels for holo cards, then take a final spin at the rarest ones.'],
+  ['Pinball','Two pinball cabinets: a classic pair of tables that scroll with the ball, and a taller pair. Holiday decorations, a server scoreboard and tokens every billion points.'],
+  ['Card Duels','A full trading-card game in your Pokégear: build decks, open packs, earn holos with hidden grades, duel players online, and climb the Card Gyms.'],
+  ['Triad','A 3x3 card game. Challenge anyone from the SERVER menu or the Battle Tower.'],
+  ['Lazor Ball','Laser tag with Poké Balls in the New Dimension\'s maze. 3 lives each, NPC trainers, power-ups and special Pokémon worth 1,000. Monthly board: top 3 win 10 / 5 / 1 tokens.'],
+  ['Tag','10-minute rounds for 3 or more players. Being "not it" scores points every second. Everyone gets a token, and the winner also gets 3 more and a Mega Stone.'],
+  ['Rhythm Game','15 songs, combos up to x5, dancers and fire. Weekly boards per song: each week\'s #1 wins a token.'],
+  ['Tower Defense','Hold the line. Monthly board: the top 5 win 50 / 40 / 30 / 20 / 10 tokens.'],
+  ['Fishing Contest','Lake of Rage. Monthly board, and Mega Stones among the treasures.'],
+  ['Ocarina','Play songs on the map and share them with the server.']
+].map(([t, d]) => `<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+// bosses
+const mon = (f, n) => `<div class="mon"><img src="img/mon/${f}.png" alt="${n}" loading="lazy">${n}</div>`;
+$('creepy').innerHTML = [['BURRIEDALIVE','Buried Alive'],['DARKMEW','Dark Mew'],['FOSSEL','Fossel'],['FOSSIL','Fossil'],['MISSIGNO','Missigno'],['GHOST','Ghost'],['DEMON','Demon']].map(a => mon(...a)).join('');
+$('myth').textContent = 'The pool: Mew, Jirachi, Phione, Cresselia, Shaymin, Darkrai, Latios, Latias, Victini, Arceus, Uxie, Mesprit, Azelf, Meloetta, Keldeo, Genesect, Diancie, Hoopa, Volcanion, Magearna, Marshadow, Zeraora, Meltan, Zarude and Pecharunt.';
+$('shadows').innerHTML = [['SHADOWLUGIA','Shadow Lugia'],['ABSOL_SHADOW','Absol'],['TYRANITAR_SHADOW','Tyranitar'],['GYARADOS_SHADOW','Gyarados'],['UMBREON_SHADOW','Umbreon'],['DRAGONITE_SHADOW','Dragonite']].map(a => mon(...a)).join('');
+
+const B = [
+  ['BLOODMEWTWO','Blood Mewtwo','A week after it\'s beaten or caught. Something in a certain lab can wake it sooner','Nothing you throw. Confuse it and let it hit itself',''],
+  ['BLOODCELEBI','Blood Celebi','Someone loses the Bug-Catching Contest. Every loss, no timer','Only Leech Seed',''],
+  ['BLOODDEOXYS','Blood Deoxys','A week after it\'s beaten or caught','Only one-hit KO moves (a third each)','Elite Four beaten'],
+  ['BLOODMELOETTA','Blood Meloetta','A Full Combo in the Rhythm Game','Only a Transformed Pokémon: bring a Ditto',''],
+  ['BLOODSUICUNE','Blood Suicune','Back in the caves a week after it\'s beaten or caught','Paralyze it, then Water moves. It teleports if you get close','16 badges'],
+  ['BLOODLUGIA','Blood Lugia','Someone catches Shadow Lugia after a Scavenger Hunt','Only a Blood Suicune of your own',''],
+  ['BLOODCRESSELIA','Blood Cresselia','Never on its own: someone sends it or wishes for it. It also comes to end an overfed Blood Gengar','Only a Blood Darkrai of your own, or just throw a Blood Ball','Late game'],
+  ['BLOODDARKRAI','Blood Darkrai','Sent, wished for, or... make a ghost REALLY mad','Dream Eater while it sleeps. It hates Flash','Late game'],
+  ['BLOODGENGAR','Blood Gengar','Blood Darkrai drifts somewhere haunted with no Gengar around','Everything, but only 250 a turn. Blood Cresselia ends it fast','Late game'],
+  ['BLOODROTOM','Blood Rotom','A jackpot on a Jackpot Machine','Only Electric moves',''],
+  ['BLOODHOOH','Blood Ho-Oh','Only while Shadow Lugia is out. Haunts the Bell Tower','Only Dark moves',''],
+  ['BLOODGROUDON','Blood Groudon','Something in Vermilion City','Only Kyogre (any kind) or a Blood Rayquaza','Chosen few'],
+  ['BLOODKYOGRE','Blood Kyogre','Blood Groudon walking Route 41 or Route 21','Only Groudon (any kind) or a Blood Rayquaza','Chosen few'],
+  ['BLOODRAYQUAZA','Blood Rayquaza','Groudon and Kyogre fighting in a big town, or Blood Deoxys flying into Goldenrod. Sleeps when there\'s nothing left to hunt','Only a Blood Deoxys of your own','Chosen few'],
+  ['BLOODJIRACHI','Blood Jirachi','Sunday, 1 to 2 PM game time, while someone is on Mt. Silver','It hurts itself with every move. Just survive. No items but Blood Balls',''],
+  ['BLACKTOSE','Blacktose','Five blood bosses out at the same time','Splash. Seriously. A tenth each','']
+];
+$('blood').innerHTML = B.map(([f, n, , , lock]) => {
+  const walk = ['BLOODROTOM'].includes(f) ? '' : spr(`img/walk/${f}.png`, 46, 0);
+  return `<div class="card boss"><div class="pics"><img src="img/mon/${f}.png" alt="" loading="lazy">${walk}</div><div><h3>${n}</h3>${lock ? `<span class="tag r">Seen by: ${lock}</span>` : ''}</div></div>`;
+}).join('');
+$('howto').innerHTML = B.map(([, n, wake, hurt]) => `<tr><td data-l="Boss"><b>${n}</b></td><td data-l="Wakes">${wake}</td><td data-l="Hurts">${hurt}</td></tr>`).join('');
+
+// secrets
+$('areas').innerHTML = [
+  ['Somewhere behind the trees','Between two routes there\'s a place no living trainer is meant to find. The trees that hide it don\'t always stay standing. If you ever get in, be polite to the locals. Some say something sleeps beneath it.'],
+  ['Bill\'s secret garden','Rumor says the Demon lives here, the one born to hunt the creepypastas.'],
+  ['The New Dimension','Stand still too long while Blood Deoxys is around and you may wake up here, with a blood god roaming the halls. The Lazor Ball arena is a copy of its maze.'],
+  ['Old Bark Town','Someone hiding out here wants a card duel, and they\'re bringing a Zapdos deck.'],
+  ['InTheLight\'s house','"The inside looks better than the outside." The Tag game is run from here.'],
+  ['Hidden rooms','Some walls fade away as you walk up to them. Keep bumping into things.'],
+  ['The Ghost Prison','Only the ghosts can send you here. Two minutes, a plateau and some unwelcome company.'],
+  ['Regi caves & secret caves','Off the beaten path in the far corners of the map.']
+].map(([t, d]) => `<div class="card spoil" tabindex="0"><div class="hide"><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+$('wishes').innerHTML = [
+  ['Blood Boss','wakes a sleeping blood boss'],['HM','use any field move right now'],['Ball','any Poké Ball, even a Blood or Master Ball'],['Egg','an Egg of a random Pokémon'],
+  ['Server Tokens','10 to 75 tokens'],['Money / Coins','$100,000 and 1,000 Coins'],['New Skin','a look you don\'t have yet'],['TM','pick the number'],
+  ['Card','top-tier holo cards, graded PSA 10'],['Ribbon','Wish Upon a Star first, then others'],['Item','an item you have none of, plus Exp. Candies'],['Glitch Hurt','knocks the creepypasta boss down to 10,000 HP'],
+  ['Shiny','the next mythical or legendary boss is shiny'],['Weather','pick the weather and rare Pokémon somewhere for the whole server, all week']
+].map(([t, d]) => `<div><b>${t}</b><br><span class="note">${d}</span></div>`).join('');
+
+// spoilers
+document.addEventListener('click', e => { const s = e.target.closest('.spoil'); if (s) s.classList.add('open'); });
+document.addEventListener('keydown', e => { const s = e.target.closest?.('.spoil'); if (s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); s.classList.add('open'); } });
+$('revealAll').addEventListener('click', () => document.querySelectorAll('.spoil').forEach(s => s.classList.add('open')));
+
+// sprite sheets: one frame = a quarter of the sheet each way
+document.querySelectorAll('.spr').forEach(el => {
+  const im = new Image();
+  im.onload = () => { el.style.aspectRatio = `${im.width / 4} / ${im.height / 4}`; };
+  im.src = el.dataset.src;
+});
+
+// routing
+const pages = ['main','online','minigames','bosses','secrets','credits'];
+const go = () => {
+  const h = location.hash.slice(1), cur = pages.includes(h) ? h : 'main';
+  pages.forEach(p => $('p-' + p).classList.toggle('on', p === cur));
+  document.querySelectorAll('nav.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (pages.includes(h)) window.scrollTo({ top: document.querySelector('.route').offsetHeight - 4 });
+};
+window.addEventListener('hashchange', go);
+go();
+}
+</script>
+</body>
+</html>
