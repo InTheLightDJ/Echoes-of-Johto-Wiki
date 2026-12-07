@@ -85,6 +85,25 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ranks img{width:100%;height:auto;image-rendering:pixelated;border-radius:6px;display:block}
 .ranks figcaption{font-size:13px;color:var(--soft);margin-top:6px}
 @media(max-width:900px){.boards{grid-template-columns:repeat(2,minmax(0,1fr))}.ranks{grid-template-columns:repeat(2,minmax(0,1fr))}.ranks>div{grid-column:1/-1}}
+.era{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.era span{font:700 14px "Nunito Sans",sans-serif;color:var(--soft)}
+details.rel{background:var(--card);border-radius:14px;margin:10px 0;padding:0 18px;overflow:hidden}
+details.rel[open]{padding-bottom:14px}
+details.rel summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:12px;padding:14px 0;min-height:44px}
+details.rel summary::-webkit-details-marker{display:none}
+details.rel summary::before{content:"▸";color:var(--blue);transition:transform .15s}
+details.rel[open] summary::before{transform:rotate(90deg)}
+details.rel summary b{font:700 20px "Pixelify Sans",sans-serif}
+details.rel summary span{color:var(--soft);font-size:14px}
+details.rel summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.relfig{float:right;clear:right;margin:0 0 10px 16px;width:min(240px,40%);background:var(--bg);border-radius:10px;padding:8px;text-align:center}
+.relfig img{width:100%;height:auto;image-rendering:pixelated;border-radius:6px;display:block}
+.relfig img.mon{width:96px;margin:auto}
+.relfig .spr{display:block;margin:auto}
+.relfig figcaption{font-size:12px;color:var(--soft);margin-top:4px}
+details.rel ul{margin-top:0}
+details.rel::after{content:"";display:block;clear:both}
+@media(max-width:600px){.relfig{float:none;width:auto;margin:0 0 10px}}
 .chats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .chats figure{margin:0;background:var(--card);border-radius:14px;padding:10px}
 .chats figure:first-child{grid-row:span 2;display:flex;flex-direction:column;justify-content:center}
@@ -118,7 +137,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 </header>
 
 <nav class="tabs" aria-label="Wiki sections"><div class="wrap">
-  <a href="#main">Main Game</a><a href="#online">Online</a><a href="#minigames">Minigames</a><a href="#bosses">Bosses</a><a href="#secrets" class="sec">Secrets</a>
+  <a href="#main">Main Game</a><a href="#online">Online</a><a href="#minigames">Minigames</a><a href="#bosses">Bosses</a><a href="#updates">Updates</a><a href="#secrets" class="sec">Secrets</a>
 </div></nav>
 
 <main>
@@ -464,6 +483,361 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
   </div></div>
 </section>
 
+<!-- ============================== UPDATES ============================== -->
+<section class="page" id="p-updates">
+  <div class="band"><div class="wrap">
+    <h2>Updates</h2>
+    <p class="lead">Every release so far, newest first. From a two-gym demo in August 2025 to the haunted online world it is today.</p>
+    <p class="note">Open any release to read its notes. The newest one is the version the game's auto-updater gives you, and the Update News channel on the in-game radio reads out the latest notes too.</p>
+  </div></div>
+
+  <div class="band sect"><div class="wrap">
+    <h2 class="era">2.x: Cards, ghosts &amp; blood <span>Oct 2026 – now</span></h2>
+
+    <details class="rel" open><summary><b>V2.8.1</b><span>Dec 5, 2026</span></summary><figure class="relfig"><img src="img/chat/corner2.png" alt="Game Corner regulars chatting" loading="lazy"><figcaption>The chatter got chattier</figcaption></figure><ul>
+      <li>Improved blood bosses</li>
+      <li>Improved Ghost Guy and Ghost Girl: they have more to say and can help with more</li>
+      <li>Improved overworld chatter</li>
+      <li>Improved Scavenger Hunt shadows</li>
+      <li>Improved online battles and tournaments</li>
+      <li>Fixed the game sometimes resetting by accident</li>
+      <li><i>There may be a new feature or two out there... keep your eyes open</i></li>
+    </ul></details>
+
+    <details class="rel" open><summary><b>V2.8</b><span>Dec 1, 2026</span></summary><figure class="relfig"><img src="img/updates/bracket.png" alt="A live tournament bracket in Viridian City" loading="lazy"><figcaption>A live bracket. The Ghost Guy signed up too</figcaption></figure><figure class="relfig"><span class="spr" data-src="img/skin/trainer_POKEMONTRAINER_GHOSTGIRL2.png" style="width:64px;background-image:url('img/skin/trainer_POKEMONTRAINER_GHOSTGIRL2.png');background-position-y:0.0%"></span><figcaption>The Ghost Girl</figcaption></figure><ul>
+      <li><b>The Ghost Girl.</b> The Ghost Guy isn't alone anymore. Say "Hey Ghost Girl" in chat and she'll answer in her own way. She battles, helps, plays games and keeps her own list of who's been sweet to her. Beat her enough and she might let you borrow her look. The two of them have a lot to talk about... and a few things they'd rather not</li>
+      <li>Somewhere between the routes, behind the trees, there's a place no living trainer is meant to find. If you ever find a way in... be polite to the locals</li>
+      <li><b>Overworld chat:</b> speech bubbles pop up over players' heads as you pass each other, and the people of Johto chat as you walk by. The Game Corner crowd never stops talking</li>
+      <li><b>Overworld combat:</b> turn on Options &gt; Auto Battle and your following Pokémon runs at nearby wild Pokémon and fights them right on the map. Choose what it does when it gets tired: rest, use healing items, swap in the next Pokémon, or fight to the end</li>
+      <li><b>Team Up:</b> from the SERVER menu, team up with another player on your map and fight side by side. The helper can turn on Follow the Leader to walk behind their partner</li>
+      <li><b>Tournaments:</b> city tournament hosts now run live brackets. Sign up, watch the bracket fill in, and win it all for a prize</li>
+      <li><b>The Battle Tower</b> opens: an endless climb with an opponent behind every door. Lv. 50 or Lv. 100 battles (three Pokémon, no items, no healing), Card Duels and Triad, with monthly token prizes</li>
+      <li>Over 100 new trainers along the roads of Kanto</li>
+      <li>24 new outfits, in the wardrobe and the Auction House</li>
+      <li><b>Stardust</b> is worth something now: a sparkle trail, a holo upgrade for one of your cards, or a star called down at night. It also spends like tokens at the Auction House</li>
+      <li><b>Footprints:</b> once in a rare while, a footprint shows up in the grass or on a path. Take a closer look</li>
+      <li>The Exp. All is hiding inside a very rare Ditto. Most wild Ditto are wearing someone else's face... find the one that isn't</li>
+      <li>The Game Corner buys your Coins back for money</li>
+      <li>Other players glide smoothly across the map, with their following Pokémon</li>
+      <li>The game saves right after you catch a Legendary or other special Pokémon, so a crash can't take it away</li>
+      <li>With Options &gt; Enemy HP on, huge HP numbers are shortened with a "k" (250k = 250,000)</li>
+      <li>Fixes: online battles stay in sync on both screens, and a crash at the wrong moment can no longer leave you invisible with no Start menu</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V2.7</b><span>Nov 27, 2026</span></summary><figure class="relfig"><img src="img/updates/bloodcity.png" alt="A blood boss wandering a city street at night while a player walks by" loading="lazy"><figcaption>Something wandering the city at night</figcaption></figure><ul>
+      <li><b>8 new blood bosses</b> roam Johto and Kanto. Some answer a call, some only come when the world is already drowning in blood, and some show themselves only to those who've earned it. Every one can be caught with a Blood Ball... if you can find it</li>
+      <li>The blood bosses you already know have new tricks, and not all of them get along with the newcomers</li>
+      <li><b>The Ghost Guy found his voice.</b> Start a line with "Hey Ghostguy" and ask him anything. He fixes what the blood bosses break, knows where Pokémon live and how they evolve, runs Who's That Pokémon quizzes and hide and seek, flies you around on Ghost Air, reads your fortune... and remembers who's nice to him</li>
+      <li>A new 4-seat card table in the Game Corner</li>
+      <li><b>Jackpot Machines:</b> a lucky line on a paid spin might pay out something legendary</li>
+      <li>Rhythm Game: a Full Combo may wake something</li>
+      <li>A new Thunderbolt animation</li>
+      <li>Chat: admin and mod names now have to prove it's really them</li>
+      <li>Fixes: flying with the Wing Suit, and blood bosses no longer bother trainers who can't see them yet</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V2.6</b><span>Nov 16, 2026</span></summary><figure class="relfig"><span class="spr" data-src="img/walk/BLOODSUICUNE.png" style="width:80px;background-image:url('img/walk/BLOODSUICUNE.png');background-position-y:66.666%"></span><figcaption>Blood Suicune, on the move</figcaption></figure><figure class="relfig"><img src="img/mon/BLOODLUGIA.png" alt="Blood Lugia" loading="lazy" class="mon"><figcaption>Blood Lugia</figcaption></figure><ul>
+      <li><b>Blood Suicune:</b> trainers with 16 badges may glimpse it in the caves, but it vanishes the moment anyone comes near. Now and then it bursts into a Game Corner and wrecks everything inside</li>
+      <li><b>Blood Lugia:</b> catch the Shadow Lugia and something far worse rises beneath the earth. Nothing a trainer does can wound it... but Blood Suicune can. When the two meet, they fight</li>
+      <li><b>Blood Deoxys</b> tears the doors off Johto and Kanto for everyone who has beaten the Elite Four</li>
+      <li><b>The blood gods</b> take turns ruling the New Dimension. Get caught and everyone on the map fights it together</li>
+      <li>Blood Celebi and Blood Meloetta get loose for the whole server: one when someone loses the Bug-Catching Contest, one when a Jackpot Machine pays out</li>
+      <li><b>Blood Ball crafting:</b> blood bosses drop Blood Ball parts and Blood Shards. Fuse them into Blood Balls</li>
+      <li><b>Lazor Ball:</b> laser tag with Poké Balls in the New Dimension's maze, solo or in a group. Monthly board: top 3 win 10 / 5 / 1 tokens</li>
+      <li>Pinball: the classic tables now scroll as one tall table that follows the ball, and dress up for holidays</li>
+      <li>Scores never get lost: Rhythm Game and Pinball scores keep resending until the server has them</li>
+      <li>Fixes: the daily login bonus freezing, tokens from the Gen 3 spawns and the Professor requests, and the Unown tracker missing letters</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V2.5</b><span>Nov 14, 2026</span></summary><figure class="relfig"><img src="img/mon/DEMON.png" alt="The Demon" loading="lazy" class="mon"><figcaption>The Demon</figcaption></figure><figure class="relfig"><img src="img/games/records.png" alt="Hall of Records" loading="lazy"><figcaption>The Hall of Records</figcaption></figure><ul>
+      <li>A second pinball cabinet joins the first, with two taller tables that fill the window</li>
+      <li><b>Rhythm Game:</b> 15 songs, combos up to x5, dancers, red and blue fire, and a surprise for a perfect first half. Weekly boards for every song</li>
+      <li><b>Hall of Records:</b> a poster in the Game Corner keeps the all-time best scores</li>
+      <li>Something has broken loose... those who set it free will know what it is. Only a Blood Ball can hold it</li>
+      <li><b>Demon:</b> a new Ghost-type born to hunt the creepypasta Pokémon, rumored to hide in Bill's secret garden</li>
+      <li><b>Exp. All:</b> a new Key Item that shares Exp. with your whole party</li>
+      <li>New characters to unlock, and World Rankings now count the characters you own</li>
+      <li>A new event in Kanto, new TMs at the prize counter, and lots of hidden stuff, so look around</li>
+      <li>Fixed a broken Kanto map from the last update</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V2.4</b><span>Nov 1, 2026</span></summary><figure class="relfig"><span class="spr" data-src="img/skin/trainer_POKEMONTRAINER_SUPERGHOST.png" style="width:64px;background-image:url('img/skin/trainer_POKEMONTRAINER_SUPERGHOST.png');background-position-y:0.0%"></span><figcaption>The Ghost Guy moves in</figcaption></figure><figure class="relfig"><img src="img/mon/SHADOWLUGIA.png" alt="Shadow Lugia" loading="lazy" class="mon"><figcaption>Shadow Lugia</figcaption></figure><ul>
+      <li><b>Shadow Pokémon Scavenger Hunt:</b> find every Shadow Pokémon hidden around the world together. Find them all and Shadow Lugia appears (a holiday Pokémon on holidays). The first to catch it keeps it</li>
+      <li><b>A ghost now haunts this game.</b> The Ghost Guy wanders Johto and Kanto through walls. Bump into him to battle his level 100 Ghost and Dark team for great prizes</li>
+      <li><b>Tower Defense</b>, with a monthly board: the top 5 win 50 / 40 / 30 / 20 / 10 tokens</li>
+      <li>Something MEGA cool: Mega Stones turn up among the Lake of Rage fishing treasures</li>
+      <li><b>Form Prism:</b> changes a Pokémon into one of its other forms at random</li>
+      <li>Holiday cards with art by Bani (Halloween, Thanksgiving, Christmas), plus holiday event Pokémon</li>
+      <li>A Darkness Shadow Lugia card and a new Darkness deck, random card duelists and new duel abilities</li>
+      <li>A new and important item... it's hidden in a sign</li>
+      <li>9 new achievements, 11 new characters to unlock and hidden rooms that fade as you walk up</li>
+      <li>Japanese joins the languages</li>
+      <li>Fixes: evolutions by move, and tokens lost on a slow connection</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V2.3</b><span>Oct 29, 2026</span></summary><ul>
+      <li><b>Jackpot Machines:</b> 10 machines whose jackpots every player builds up together. Type \jackpot to see them</li>
+      <li>A new card table game at the Game Corner, played for Coins</li>
+      <li><b>Prize Counter &amp; win streaks:</b> win online card duels in a row and trade your streak for cards, up to Shadow Lugia</li>
+      <li><b>Card grades:</b> every holo has a hidden grade from 1 to 10 that wears down in duels. Get it appraised and refurbished at the Card Appraiser</li>
+      <li><b>Duel abilities</b> to find around the world, like Speed, HP Boost and Destiny Draw</li>
+      <li>All 8 Card Gyms are done, with about 595 different cards in the game, Darkness and Metal Energy, and all-holo Special Packs</li>
+      <li>The Magnet Train mission, the ocean switch and its dragons, and a cryptic Unown noise-maker mission</li>
+      <li>Auto Reconnect, water reflections, and the 100-token machine in the Game Corner fixed</li>
+      <li>Hidden areas as always. Re-check places you've already been!</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V2.2</b><span>Oct 26, 2026</span></summary><figure class="relfig"><img src="img/games/cardslots.png" alt="Card Slots" loading="lazy"><figcaption>Card Slots</figcaption></figure><ul>
+      <li><b>Pinball</b> arrives, with a server scoreboard: tokens for every billion points and prizes for each season's top 5</li>
+      <li><b>Card Slots:</b> a slot machine with card reels. Climb 4 levels for holos, then a final spin at the legendary and special cards</li>
+      <li><b>Holo cards:</b> every booster pack has one, with animated sparkles from Blue all the way up to Black &amp; Red</li>
+      <li>A Card Shop, Card Traders (Goldenrod Underground, you can't miss it) and a Player Market for selling holos</li>
+      <li><b>Brag</b> a holo in the server chat. Click a bragged card to see it</li>
+      <li>174 new cards and more Card Gyms</li>
+      <li>Challenge InTheLight to Triad, battles or card duels any time. If he's away, you face his NPC. If he challenges you, it's really him</li>
+      <li>Legendary Ride, online AI opponents and shiny spawns</li>
+      <li>Kanto seasonal tilesets, new maps, and the Unown tracker counts every form</li>
+    </ul>
+    <p class="note">Holo odds per pack: Blue (always, if nothing higher), Yellow about 1/3, Red 1/8, Purple 1/16, Red &amp; Blue 1/32, Green &amp; Purple 1/64, White 1/128, Grey &amp; White 1/256, Black &amp; Yellow 1/500, Black &amp; Purple 1/1000, Black &amp; Red 1/2000.</p></details>
+
+    <details class="rel"><summary><b>V2.1</b><span>Oct 24, 2026</span></summary><ul>
+      <li><b>The trading card game</b> arrives in your Pokégear: duel, build decks, collect cards and open booster packs</li>
+      <li><b>Online card duels</b> from SERVER &gt; Card Duel, or click a name in chat to Trade, Battle, Triad or Card Duel</li>
+      <li>Beat InTheLight's real deck for a Revelation booster pack!</li>
+      <li>New booster packs (Revelation and Discovery), 3 card clubs and Deck View to save your deck as an image</li>
+      <li>New languages: Spanish, German, French, Portuguese and Italian</li>
+      <li>Seasonal tilesets, new maps, an Enemy HP option, and an idle-timer fix</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V2.0</b><span>Oct 16, 2026</span></summary><ul>
+      <li>The server connection was rebuilt from scratch after a router update broke the old one (there were tears)</li>
+      <li>A few new things that are more fun to find than to explain</li>
+    </ul></details>
+  </div></div>
+
+  <div class="band sect"><div class="wrap">
+    <h2 class="era">1.x: Going online <span>May – Jul 2026</span></h2>
+
+    <details class="rel"><summary><b>V1.9</b><span>Jul 15, 2026</span></summary><ul>
+      <li>New early-game mini bosses with 5k to 50k HP</li>
+      <li>Fixed the new bosses, and (hopefully) the double-login token issue</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V1.8</b><span>Jul 13, 2026</span></summary><figure class="relfig"><img src="img/mon/MISSIGNO.png" alt="A glitchy creepypasta boss" loading="lazy" class="mon"><figcaption>...why does it look like that?</figcaption></figure><ul>
+      <li>A new kind of world boss? It moves? You can't catch it? Why does it look like that?</li>
+      <li>New Pokémon... sort of. New moves... sort of</li>
+      <li><b>The fishing minigame</b> at last, with its own hall of fame</li>
+      <li><b>Tag</b> for 3 or more players</li>
+      <li>Another underground shop for Server Tokens</li>
+      <li>More achievements and more follower sprites</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V1.7.1</b><span>Jul 12, 2026</span></summary><ul>
+      <li>Pay Kurt 5 tokens for instant balls</li>
+      <li>A channeler near the Lake of Rage points the way to mythicals (50 tokens)</li>
+      <li>The auto-updater</li>
+      <li>Battle fixes</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V1.7</b><span>Jun 29, 2026</span></summary><ul>
+      <li><b>Player Grand Exchange:</b> buy and sell items</li>
+      <li>A King of the Hill minigame</li>
+      <li>Buy more Pokémon boxes</li>
+      <li>Beauty contests get a battle phase</li>
+      <li>Route 26 gets a heal house, and the Super Rod waits in its other house</li>
+      <li>EV-training trainers</li>
+      <li>A daily login bonus replaces the hourly tokens</li>
+      <li>More achievements (\brag shows them off) and hidden things players may never find... but I hope they do</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V1.6</b><span>Jun 21, 2026</span></summary><ul>
+      <li>The game chat and the Discord chat are linked</li>
+      <li>More painted name colors and a chat settings cog</li>
+      <li>Press Q or W at a slot machine</li>
+      <li>Fixed the second Elite Four fight blocking the final room, plus a guard against negative game time</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V1.5</b><span>Jun 15, 2026</span></summary><ul>
+      <li><b>The 16-badge Elite Four</b> (level 80+) and a special champion</li>
+      <li><b>New field items</b> replace the HMs: Gauntlets, Machete, Surfboard, Wing Suit, Floaties, Heavy Rock, Umbrella and Flashlight</li>
+      <li>Overworld weather moves, a Kanto badges page, and an unlockable Unown form tracker</li>
+      <li>A new tower with new missions. Join Team Rocket?</li>
+      <li>F5 quick-saves and F1 rebinds keys</li>
+      <li>A Nuzlocke mode (experimental)</li>
+      <li>All Gen 3 sprites done, one more hidden starter, and more secrets</li>
+      <li>No more chaining legendaries</li>
+      <li>Fixes: waterfalls, Eevee's evolutions, the recolor preview, and busy-player checks for trades and battles</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V1.4</b><span>Jun 11, 2026</span></summary><ul>
+      <li><b>Wonder Trade</b> on the PC</li>
+      <li><b>PvP tournaments</b> for 4 to 8 players</li>
+      <li>The Johto and Kanto maps are finished (Q and W switch regions)</li>
+      <li>Dive and a dive map</li>
+      <li>Professors Oak and Elm ask for Pokémon in exchange for tokens</li>
+      <li>Market tabs, an option to mute server notifications, and contest stats on the summary screen</li>
+      <li>The trade-back guy returns, and Officer Jenny fixes badge mix-ups</li>
+      <li>A few more hidden starters</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V1.3</b><span>Jun 3, 2026</span></summary><ul>
+      <li>More world bosses, and they're tougher: you're not meant to fight them alone</li>
+      <li><b>The Auction House</b></li>
+      <li><b>Gen 4</b> Pokémon</li>
+      <li>16 achievements, \brag, \guide game tips, and commands to show off your Pokémon and team</li>
+      <li>More sprites by Bani</li>
+      <li>A glow on your follower when it's found an item</li>
+      <li>A small nerf to Bugsy</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V1.2</b><span>May 31, 2026</span></summary><ul>
+      <li><b>The Regis</b> are here (happy hunting, they aren't nice)</li>
+      <li>Abras actually do something in this game</li>
+      <li>Triad gets shiny cards and legend packs</li>
+      <li>Special chat name effects for Elite Four champions (and a few hidden ones)</li>
+      <li>More unlockable characters from Bani's new Gen 2 style sprites</li>
+      <li>Upgraded running shoes, 2 hidden shops, a new route, and secret areas (it's an InTheLight game)</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V1.1.1</b><span>May 29, 2026</span></summary><ul>
+      <li>More items in Kanto, and people in the houses of both regions</li>
+      <li>Server bosses leave once caught</li>
+      <li>Quite a few secrets I don't want to spoil</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V1.1</b><span>May 27, 2026</span></summary><figure class="relfig"><span class="spr" data-src="img/walk/BLOODDEOXYS.png" style="width:80px;background-image:url('img/walk/BLOODDEOXYS.png');background-position-y:66.666%"></span><figcaption>World Bosses began here. They got worse</figcaption></figure><ul>
+      <li><b>World Bosses:</b> Groudon, Kyogre, Rayquaza, Deoxys, Mewtwo and the legendary birds spawn weekly as team battles</li>
+      <li>Items fall from the sky</li>
+      <li>The server keeps its own clock, and everyone syncs to it</li>
+      <li>Private messages and more \help commands</li>
+      <li>A shortcut between Cherrygrove and Route 32</li>
+      <li>A secret area (we need one every update now)</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V1.0</b><span>May 25, 2026</span></summary><ul>
+      <li><b>Server Tokens</b>, earned by playing online and from server spawns</li>
+      <li>Gen 3 server spawns</li>
+      <li><b>Player Pokémon Market</b> to buy and sell Pokémon, stocked with rare Pokémon you can't get anywhere else</li>
+      <li>\help for chat commands and a chat filter</li>
+      <li>Kanto's first trainers, and the hourly screen flicker is gone</li>
+    </ul></details>
+  </div></div>
+
+  <div class="band sect"><div class="wrap">
+    <h2 class="era">0.x: Building Johto <span>Aug 2025 – May 2026</span></h2>
+
+    <details class="rel"><summary><b>V0.9.5</b><span>May 22, 2026</span></summary><ul>
+      <li><b>Online!</b> PvP battles, a chat window, and other players on your screen</li>
+      <li>Every Kanto route has spawns, and every Gen 1–2 Pokémon can be found (except some legendaries)</li>
+      <li>Two fossils in Mt. Moon (one per playthrough)</li>
+      <li>Mr. Mime spawns like Lapras... but where and when?</li>
+      <li>Sabrina's teleporters, Blaine's puzzle and all gym trainers are done</li>
+      <li>130+ outfits to find</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V0.9</b><span>May 20, 2026</span></summary><figure class="relfig"><span class="spr" data-src="img/skin/trainer_POKEMONTRAINER_121.png" style="width:64px;background-image:url('img/skin/trainer_POKEMONTRAINER_121.png');background-position-y:0.0%"></span><figcaption>One of the looks you can earn</figcaption></figure><ul>
+      <li><b>Trading!</b></li>
+      <li>Celebi roams (beat Grovyle first)</li>
+      <li>All 68 optional characters must now be earned by finding and battling for them</li>
+      <li>Transform works outside battle to change your look</li>
+      <li>Day Care: shiny parents raise egg shiny odds, the Shiny Charm rerolls 4 times (as low as 1 in 342), and the old man steps outside the fence when there's an egg</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V0.8.5</b><span>May 19, 2026</span></summary><figure class="relfig"><span class="spr" data-src="img/skin/trainer_POKEMONTRAINER_41.png" style="width:64px;background-image:url('img/skin/trainer_POKEMONTRAINER_41.png');background-position-y:0.0%"></span><figcaption>New looks in the dresser</figcaption></figure><ul>
+      <li>6 contests (Beauty, Toughness and more) with 4 ranks each</li>
+      <li>8 Kanto gym leaders, and Kanto maps get day and night, weather and more</li>
+      <li>69 new player looks in the dresser at home</li>
+      <li>Some Gen 3 follower sprites, and better-looking double battles</li>
+      <li>Blaine's island, before the eruption</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V0.8</b><span>May 16, 2026</span></summary><ul>
+      <li><b>Lugia and Ho-Oh:</b> beat the Elite Four after facing the roamers for the Silver Wing, then visit Tin Tower for the Rainbow Wing</li>
+      <li>A recolor tool (press Enter on a Pokémon's summary)</li>
+      <li>A new building in Goldenrod... what's up with that?</li>
+      <li>Music starts playing on a map at random... what does it mean?</li>
+      <li>All of Kanto's maps are connected and ready to fill</li>
+      <li>The ship quest for the Metal Coat, and the ghosting-images problem is fixed</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V0.7</b><span>Sep 24, 2025</span></summary><ul>
+      <li>Routes 26 and 27, Tohjo Falls (with a special fight) and Victory Road</li>
+      <li>The Elite Four, a little stronger than the original</li>
+      <li>Everything up to the Elite Four is complete</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V0.6</b><span>Aug 28, 2025</span></summary><ul>
+      <li><b>Overworld spawn overhaul:</b> spawns keep coming while you stand still, Transform users come transformed, and chaining boosts shinies and evolutions</li>
+      <li>Gym 8 and the Dragon's Den, with 4 possible Dratini prizes based on your answers</li>
+      <li>Every Johto route and map is done, and towns sit in the right spots on the map</li>
+      <li>Unown in the Ruins of Alph, Flash in Dark Cave, and the Suicune event</li>
+      <li>A mini storyline in Ecruteak once the dogs are free</li>
+      <li>A well-hidden Mew (only before the Burned Tower)</li>
+      <li>Fixes: Falkner's gym walls, and badge checks</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V0.5.1</b><span>Aug 24, 2025</span></summary><ul>
+      <li>The Ice Path with its slide and strength puzzles</li>
+      <li>Bike-friendly route houses</li>
+      <li>Something new in the Cherrygrove cave</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V0.5</b><span>Aug 19, 2025</span></summary><ul>
+      <li><b>Overworld encounters</b>, with a shiny sparkle when a shiny appears</li>
+      <li>Every follower sprite sheet is done</li>
+      <li>The Radio Tower event, with a different ending if you lose to your rival</li>
+      <li>The Rift Ball, for Pokémon that know Teleport (from Purple Apricorns), plus another new ball in the department store basement</li>
+      <li>Buena's Password</li>
+      <li>13 starters in all, and hidden items in nearly every town, route and cave</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V0.4</b><span>Aug 11, 2025</span></summary><ul>
+      <li>Gym 7, the Miltank mission and the Lake of Rage</li>
+      <li>Kurt queues your Apricorns (50 of one kind takes 50 days!)</li>
+      <li>6 new starters, each locked behind a challenge (one is pure luck)</li>
+      <li>The Game Corner prizes change every day of the week</li>
+      <li>A trade-back guy in Goldenrod for trade evolutions (a Linking Cord each)</li>
+      <li><b>New Game+</b> (talk to the man in the first Pokémon Center)</li>
+      <li>Another Triad gym, a new title screen and every Gen 1 follower</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>V0.3</b><span>Aug 10, 2025</span></summary><ul>
+      <li>A speed-up button: Q (x1, x1.5, x2)</li>
+      <li>A new rival, and the map done through Cianwood (6 gyms)</li>
+      <li>A bigger Bug-Catching Contest: catch chains, rival and Kurt events, and a scoreboard sign</li>
+      <li>A radio channel that improves shiny odds</li>
+      <li>The Sacrifice Machine (the tower west of Goldenrod), the Day Skip Berry and the GS Ball</li>
+      <li>The Name Rater, Move Deleter and Move Reminder</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>Delta V2</b><span>Aug 6, 2025</span></summary><ul>
+      <li>Gym 4 and the Burned Tower event, after which 3 legendaries roam</li>
+      <li>Itemfinder or Dowsing Machine (answer wrong, get the other one)</li>
+      <li>Surf, with a refight for a small prize</li>
+      <li>Press R for screen clean-up options</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>Delta</b><span>Aug 5, 2025</span></summary><ul>
+      <li>Gym 3</li>
+      <li><b>The Bug-Catching Contest, rebuilt:</b> helper NPCs to buy, catch chaining, bosses, capture missions, special bug tokens and a hidden contest area (catch Sneasel there)</li>
+      <li>An Encounters screen, so nobody has to ask "where do I catch..."</li>
+      <li>Special encounters: a Pokémon may fly across the screen before a battle, and you might get to fight it next</li>
+      <li>A mythical Pokémon, a card gym with the Gen 1 starters, and 4 ribbons to earn</li>
+      <li>An underground with a special shop, a groomer and a once-a-week gambler</li>
+      <li>Auto save, and registered items work now</li>
+    </ul></details>
+
+    <details class="rel"><summary><b>Demo</b><span>Aug 2025</span></summary><ul>
+      <li>The very first release: Gyms 1 and 2</li>
+      <li>Triad redone with Gen 2 art</li>
+      <li>The Poké Radar, the Day Care with the Odd Egg, and gym refights</li>
+      <li>Following Pokémon (most sprites still on the way)</li>
+      <li>Hidden areas from day one (why not sneak out Elm's window?)</li>
+      <li><i>A Johto remake built mostly from memory. Spot something missing? Just ask!</i></li>
+    </ul></details>
+  </div></div>
+</section>
+
 <!-- ============================== CREDITS ============================== -->
 <section class="page" id="p-credits">
   <div class="band"><div class="wrap split">
@@ -612,7 +986,7 @@ document.querySelectorAll('.spr').forEach(el => {
 });
 
 // routing
-const pages = ['main','online','minigames','bosses','secrets','credits'];
+const pages = ['main','online','minigames','bosses','updates','secrets','credits'];
 const go = () => {
   const h = location.hash.slice(1), cur = pages.includes(h) ? h : 'main';
   pages.forEach(p => $('p-' + p).classList.toggle('on', p === cur));
