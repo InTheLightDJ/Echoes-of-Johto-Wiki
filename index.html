@@ -75,6 +75,12 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .boss .pics img{width:84px;height:84px;image-rendering:pixelated}
 .skins{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
 .skins .spr{width:48px}
+.chats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chats figure{margin:0;background:var(--card);border-radius:14px;padding:10px}
+.chats figure:first-child{grid-row:span 2;display:flex;flex-direction:column;justify-content:center}
+.chats img{width:100%;image-rendering:pixelated;border-radius:6px;display:block}
+.chats figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+@media(max-width:480px){.chats{grid-template-columns:minmax(0,1fr)}.chats figure:first-child{grid-row:auto}}
 .spoil{position:relative;cursor:pointer}
 .spoil .hide{filter:blur(9px);user-select:none;transition:filter .25s}
 .spoil.open .hide{filter:none;user-select:auto}
@@ -144,6 +150,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
       <div class="card scroll"><h3>Kanto</h3><table class="stack"><thead><tr><th>Leader</th><th>Town</th><th>Badge</th></tr></thead><tbody id="kanto"></tbody></table></div>
     </div>
     <p class="note" style="margin-top:12px">Elite Four: Will, Koga, Bruno and Karen, then Champion Lance. Beating them opens up some of the scarier things on the server.</p>
+  </div></div>
+
+  <div class="band sect"><div class="wrap split">
+    <div>
+      <h2>Overworld chat</h2>
+      <p>Johto talks back. Walk past people and little speech bubbles pop up over their heads, with no text box and no stopping. Nurses yawn, shopkeepers gossip, and the Game Corner crowd never stops talking.</p>
+      <ul>
+        <li><b>Townsfolk</b> chat as you pass: nurses, clerks, Kurt, Prof. Oak and plenty more</li>
+        <li><b>Other players</b> say hi when you cross paths online, and sometimes the two of you get a little back-and-forth going</li>
+        <li><b>The ghosts</b> have plenty to say to each other, and to the people who can see them</li>
+        <li><b>Holidays</b> get their own lines: Halloween, Christmas, April Fools, the 12 days before Christmas, and more</li>
+      </ul>
+    </div>
+    <div class="chats">
+      <figure><img src="img/chat/nurse.png" alt="A nurse with a speech bubble: I'm STILL sleepy."><figcaption>The Pokémon Center nurse, mid-shift</figcaption></figure>
+      <figure><img src="img/chat/corner1.png" alt="Game Corner regulars with a bubble: It's taken my soul. So, yes."><figcaption>Game Corner regulars</figcaption></figure>
+      <figure><img src="img/chat/corner2.png" alt="Game Corner regulars with a bubble: spinning... my life, also"><figcaption>...still at it</figcaption></figure>
+    </div>
   </div></div>
 
   <div class="band sect"><div class="wrap split">
