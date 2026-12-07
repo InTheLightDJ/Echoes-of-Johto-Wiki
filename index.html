@@ -118,6 +118,7 @@ h3.sub{margin:26px 0 6px}
 .btn{font:700 16px "Nunito Sans",sans-serif;border:0;border-radius:10px;padding:11px 18px;min-height:44px;background:var(--blood);color:#fff;cursor:pointer}
 .btn:focus-visible,nav.tabs a:focus-visible,.spoil:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .note{font-size:14px;color:var(--soft)}
+kbd{font:700 13px ui-monospace,monospace;background:var(--chip);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px}
 footer{background:#0b0f24;color:#cfcbe0;font-size:14px}
 footer a{color:#a9c6ff}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
@@ -138,7 +139,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 </header>
 
 <nav class="tabs" aria-label="Wiki sections"><div class="wrap">
-  <a href="#main">Main Game</a><a href="#online">Online</a><a href="#minigames">Minigames</a><a href="#bosses">Bosses</a><a href="#updates">Updates</a><a href="#secrets" class="sec">Secrets</a>
+  <a href="#main">Main Game</a><a href="#online">Online</a><a href="#minigames">Minigames</a><a href="#bosses">Bosses</a><a href="#updates">Updates</a><a href="#tips">Pro Tips</a><a href="#secrets" class="sec">Secrets</a>
 </div></nav>
 
 <main>
@@ -146,7 +147,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 <section class="page" id="p-main">
   <div class="band"><div class="wrap">
     <h2>The main game</h2>
-    <p class="lead">Echoes of Johto is a free, fan-made adventure with Game Boy Color style graphics. Walk Johto and Kanto, earn 16 badges, and play online with everyone else on the server. Current version: 2.8.1.</p>
+    <p class="lead">Echoes of Johto is a free, fan-made adventure with Game Boy Color style graphics. Walk Johto and Kanto, earn 16 badges, and play online with everyone else on the server. Current version: 2.8.2.</p>
     <div class="stats" id="stats"></div>
     <p class="note">Playable in English, Spanish, German, French, Portuguese, Italian and Japanese (kana only, like the old games).</p>
   </div></div>
@@ -407,6 +408,138 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
       <div class="card"><h3>Ghost Guy's team</h3><p>Lv. 100, five fully evolved Ghost and Dark types picked fresh each battle, led by a glitch creepypasta. At night he sometimes goes <b>Super</b>.</p>
       <h3>Ghost Girl's team</h3><p>The same kind of team, with two of them turned Shadow. If she's mad at you, one is a blood Pokémon and she wears her red look.</p>
       <p class="note">Beating either gives 3 tokens, a creepypasta prize bag and a tiny chance at a Form Prism (once an hour).</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============================== PRO TIPS ============================== -->
+<section class="page" id="p-tips">
+  <div class="band"><div class="wrap">
+    <h2>Pro tips</h2>
+    <p class="lead">The stuff nobody tells you: chaining, the Bug-Catching Contest, the Pokégear apps and a pile of handy shortcuts.</p>
+  </div></div>
+
+  <div class="band sect"><div class="wrap split">
+    <div>
+      <h2>Chaining</h2>
+      <p>Beat or catch the <b>same evolution family</b> over and over (Zubat, Golbat and Crobat all count as one family) and you build a chain.</p>
+      <ul>
+        <li><b>Shiny chain:</b> once you hit <b>10 in a row</b>, every new wild Pokémon has a (chain ÷ 80) chance to be shiny: 10 in a row is 1 in 8, 20 is 1 in 4, 40 is 1 in 2. The chain family also starts showing up more often.</li>
+        <li><b>Evolved spawns:</b> every 4 in the chain gives a 1 in 3 roll for the next one to appear already evolved, and higher level.</li>
+        <li><b>What breaks it:</b> running away, losing, or beating something from a different family (that starts a new chain at 1).</li>
+        <li>Legendaries don't count and are never touched. The Poké Radar turns chaining off while it's on.</li>
+        <li>Chains live in memory: closing the game resets them, so chain in one sitting.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Quick chain plan</h3>
+      <ol>
+        <li>Pick a spot where your target is common.</li>
+        <li>Turn on <b>Auto Battle</b> or use a strong lead so you never have to run.</li>
+        <li>Skip anything from another family by walking around it (overworld spawns), don't fight it.</li>
+        <li>Past 10, keep going: the odds keep climbing.</li>
+      </ol>
+    </div>
+  </div></div>
+
+  <div class="band sect"><div class="wrap">
+    <h2>The Bug-Catching Contest</h2>
+    <p>National Park, off Route 35. Contests run on <b>Tuesday, Thursday and Saturday</b>; any other day you can still play for <b>3 bug tokens</b>. You get one Pokémon, 20 Sport Balls and 20 minutes, and you keep the last bug you catch.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>How your score works</h3>
+        <ul>
+          <li><b>Level × 4</b></li>
+          <li><b>IVs:</b> up to 600 for perfect IVs</li>
+          <li><b>HP left:</b> up to 100 (don't beat it down too far!)</li>
+          <li><b>Rarity:</b> 60, +20 if it's hard to catch, +20 more if it's very hard to catch</li>
+          <li><b>Shiny:</b> +100</li>
+          <li><b>Bonus points</b> from chains and helpers (below) go on top</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Contest chains</h3>
+        <ul>
+          <li>Each catch from the same family adds 3 to that family's chain, and you get bonus points worth half the chain every time.</li>
+          <li>The longer the chain, the more likely wild bugs show up <b>evolved</b> (a chain of 10 or more and they nearly always do).</li>
+          <li>At a chain of <b>15</b> a <b>Boss</b> appears: higher level, perfect IVs, Heal Order and a Silver Powder, with a small shiny chance. Bosses score huge. (A 1% surprise boss can show up any time.)</li>
+          <li>Now and then the next wild bug is the same species you just caught.</li>
+          <li>Most wild bugs carry an item: mints, Power items, TMs, Rare Candy, even an Ability Patch.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Helpers in the park</h3>
+        <ul>
+          <li><b>Trade-in NPCs</b> want specific bugs (Butterfree, Beedrill, Paras, Scyther, Shuckle...). Hand one over for bonus points, extra balls, more time, or a mystery bug.</li>
+          <li><b>The officer</b> sells more time or more balls for bug tokens, but the other contestants get a boost too.</li>
+          <li><b>The nurse</b> heals for 1 bug token.</li>
+          <li><b>Kurt</b>, out in the park, holds your current catch for you, so you can try for a better one and take it back after.</li>
+          <li>Give the man in the judging room who's 5 tokens short what he needs, and in later contests he waits in the park to <b>guess your Pokémon's score</b> (and tell you if it's holding something).</li>
+          <li>Show bugs to the cataloguer. Collect them all and he lets you see enemy stats in battle with the <b>Info</b> button.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Prizes &amp; bug tokens</h3>
+        <ul>
+          <li><b>1st:</b> 3 bug tokens plus one of Sun Stone, Moon Stone, Linking Cord, Nugget, Rare Candy, Sacred Ash or even a Master Ball</li>
+          <li><b>2nd:</b> 2 tokens plus an Everstone, King's Rock, Razor Claw or Exp. Share</li>
+          <li><b>3rd:</b> 1 token plus a Sitrus, Lum or Lansat Berry or a Heart Scale</li>
+          <li>Everyone else gets a Shed Shell</li>
+          <li>A trainer in Goldenrod hands out a free bug token once a day.</li>
+          <li>Spend tokens at the park's <b>Bug Shop</b>: evolution stones, Rare Candy, booster packs, a Master Ball, and the Shiny, Catching and Exp. Charms.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="sub">Random events: Kurt and your rival</h3>
+    <div class="grid">
+      <div class="card">
+        <h3>Kurt</h3>
+        <p>Sometimes Kurt enters the contest himself. If he places, find him in the park afterwards: 3rd place, he gives you a random nature mint; 2nd, an Elixir; and if he somehow wins, a <b>GS Ball</b>.</p>
+      </div>
+      <div class="card">
+        <h3>Your rival</h3>
+        <p>Your rival can show up too, and if they place they barge in, demand their prize early and storm off. Rude, but it happens.</p>
+      </div>
+      <div class="card">
+        <h3>Champion Light</h3>
+        <p>When Champion Light enters, he scores big and usually wins. The other contestants also get tougher as your own best score climbs, so there's always a challenge.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sect"><div class="wrap split">
+    <div>
+      <h2>Make the most of your Pokégear</h2>
+      <ul>
+        <li><b>Map:</b> press <kbd>Q</kbd> / <kbd>W</kbd> to switch regions (Johto, Kanto and more). Press the action button (<kbd>C</kbd> / <kbd>Enter</kbd>) to cycle overlays: your planted berry trees, and where the roaming legendaries you've seen are right now.</li>
+        <li><b>Phone:</b> call trainers who gave you their number. They'll ring you when they want a rematch.</li>
+        <li><b>Radio:</b> scroll the stations. Channel 13.5 is the Update News, with hints about what's new.</li>
+        <li><b>Day Care:</b> check on your Pokémon at the Day Care, and whether there's an Egg waiting, from anywhere.</li>
+        <li><b>Cards (Triple Triad):</b> your Card Trunk. Move cards between your hand and safe storage.</li>
+        <li><b>Pokémon TCG:</b> the <b>Deck</b> editor (build and save decks), your <b>Card</b> list, the <b>Card Album</b> and a <b>Glossary</b> of card terms. It also shows your active deck and card count.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Encounters screen</h3>
+      <p>Open the pause menu and pick <b>Encounters</b>: it lists what you can find on the map you're standing on. Left and right switch between grass, water, fishing and the rest. No more asking "where do I catch...?"</p>
+      <h3>Handy keys</h3>
+      <ul>
+        <li><kbd>Q</kbd> / <kbd>W</kbd> on a <b>Game Corner machine</b>: show the payout chart</li>
+        <li><kbd>Q</kbd> / <kbd>W</kbd> on your <b>Trainer Card</b>: flip through your badge and medal pages</li>
+        <li><kbd>Q</kbd> / <kbd>W</kbd> on the <b>Pokégear map</b>: switch regions</li>
+      </ul>
+      <p class="note">Q and W are the default keys; if you've remapped your controls, use whatever you set for L and R.</p>
+    </div>
+  </div></div>
+
+  <div class="band sect"><div class="wrap">
+    <h2>More tips &amp; tricks</h2>
+    <div class="grid">
+      <div class="card"><h3>Rematch everything</h3><p>Every trainer can be fought again after you leave the area and come back, and every gym can be refought from Gym 1 to Gym 16 difficulty.</p></div>
+      <div class="card"><h3>Let your follower fight</h3><p>Turn on <b>Auto Battle</b> in Options and your following Pokémon battles wild Pokémon on the map for you. Great for chaining and grinding.</p></div>
+      <div class="card"><h3>Hidden shops</h3><p>Some caves hide back rooms with secret shopkeepers, including an upgrade for your running shoes. Check the Secrets tab if you give up.</p></div>
+      <div class="card"><h3>Restock the Bug Shop</h3><p>Hitting <b>777</b> on the Game Corner slot machines also resets the Bug Shop's stock.</p></div>
+      <div class="card"><h3>Ask the ghosts</h3><p>Stuck online? Ask the Ghost Guy or Ghost Girl in chat. They answer questions, run errands and even run a little shop.</p></div>
     </div>
   </div></div>
 </section>
@@ -1010,7 +1143,7 @@ document.querySelectorAll('.spr').forEach(el => {
 });
 
 // routing
-const pages = ['main','online','minigames','bosses','updates','secrets','credits'];
+const pages = ['main','online','minigames','bosses','updates','tips','secrets','credits'];
 const go = () => {
   const h = location.hash.slice(1), cur = pages.includes(h) ? h : 'main';
   pages.forEach(p => $('p-' + p).classList.toggle('on', p === cur));
