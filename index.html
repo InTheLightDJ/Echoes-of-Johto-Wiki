@@ -75,6 +75,12 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .boss .pics img{width:84px;height:84px;image-rendering:pixelated}
 .skins{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
 .skins .spr{width:48px}
+.shot{margin:0;background:var(--card);border-radius:14px;padding:10px;align-self:start}
+.shot img,.boards img{width:100%;height:auto;image-rendering:pixelated;border-radius:6px;display:block}
+.shot figcaption,.boards figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+.boards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.boards figure{margin:0;background:var(--card);border-radius:14px;padding:10px}
+@media(max-width:900px){.boards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .chats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .chats figure{margin:0;background:var(--card);border-radius:14px;padding:10px}
 .chats figure:first-child{grid-row:span 2;display:flex;flex-direction:column;justify-content:center}
@@ -271,6 +277,32 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
     <h2>Minigames</h2>
     <p class="lead">Plenty to do when you're not battling. Most of these keep online boards and pay Server Tokens.</p>
     <div class="grid" style="margin-top:18px" id="games"></div>
+  </div></div>
+  <div class="band sect"><div class="wrap split">
+    <figure class="shot"><img src="img/games/cardslots.png" alt="The Card Slots machine: three reels of trading cards, level 2 of 4, Stage 1 evolutions" loading="lazy" width="320" height="244"><figcaption>Card Slots, level 2: Stage 1 evolutions</figcaption></figure>
+    <div>
+      <h2>Card Slots</h2>
+      <p>The Game Corner's prettiest machine. Instead of fruit, its reels spin trading cards, and whatever you match goes straight into your card collection.</p>
+      <ul>
+        <li><b>20 Coins a spin.</b> The middle row pays: match 2 cards and that card is yours, match all 3 and you get it as a <b>holo</b> and the reels level up</li>
+        <li><b>4 levels</b>: Basic Pokémon, then Stage 1, Stage 2, and finally legendaries and one-of-a-kinds. The lights in the corner show how high you are</li>
+        <li>Higher levels give you limited spins (50, then 7, then 10). Run out and it's back to level 1, but matching 2 can win your spins back or earn free ones</li>
+        <li>Hit 3 on the top level for <b>one final spin</b> at the special cards: Dark, Light, Shining and Crystal. Legendaries and specials come only from here and from trades</li>
+        <li>On holidays, event cards join the top reels for that day only</li>
+        <li>Your level and spins are saved when you walk away. Hold <b>A</b> to let it spin on its own</li>
+      </ul>
+    </div>
+  </div></div>
+  <div class="band sect"><div class="wrap">
+    <h2>Scoreboards</h2>
+    <p class="lead">Most games keep an online board. Monthly boards reset and pay out Server Tokens, and the <b>Hall of Records</b> keeps everyone's all-time bests.</p>
+    <div class="boards">
+      <figure><img src="img/games/bugboard.png" alt="Bug-Catching Contest board for this month" loading="lazy" width="320" height="288"><figcaption><b>Bug-Catching Contest</b>: top 3 win 10 / 5 / 1 tokens</figcaption></figure>
+      <figure><img src="img/games/fishboard.png" alt="Lake of Rage Anglers board for this month" loading="lazy" width="320" height="288"><figcaption><b>Lake of Rage Anglers</b>: heaviest catch, top 3 win 10 / 5 / 1</figcaption></figure>
+      <figure><img src="img/games/towerboard.png" alt="Battle Tower board, Lv. 100 battles" loading="lazy" width="320" height="288"><figcaption><b>Battle Tower</b>: four boards, top 3 win 50 / 25 / 10</figcaption></figure>
+      <figure><img src="img/games/records.png" alt="Hall of Records page with all-time bests" loading="lazy" width="320" height="288"><figcaption><b>Hall of Records</b>: the all-time bests, even the most players online at once</figcaption></figure>
+    </div>
+    <p class="note">Other boards: Lazor Ball (monthly, 10 / 5 / 1), Tower Defense (monthly, top 5 win 50 down to 10), the Rhythm Game (weekly, #1 on each song wins a token) and the Game Corner cabinets.</p>
   </div></div>
   <div class="band sect"><div class="wrap split">
     <div>
