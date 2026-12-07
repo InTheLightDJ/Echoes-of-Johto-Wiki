@@ -110,6 +110,7 @@ details.rel::after{content:"";display:block;clear:both}
 .chats img{width:100%;image-rendering:pixelated;border-radius:6px;display:block}
 .chats figcaption{font-size:13px;color:var(--soft);margin-top:6px}
 @media(max-width:480px){.chats{grid-template-columns:minmax(0,1fr)}.chats figure:first-child{grid-row:auto}}
+h3.sub{margin:26px 0 6px}
 .spoil{position:relative;cursor:pointer}
 .spoil .hide{filter:blur(9px);user-select:none;transition:filter .25s}
 .spoil.open .hide{filter:none;user-select:auto}
@@ -421,6 +422,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
   <div class="band sect"><div class="wrap">
     <h2>Hidden places</h2>
     <div class="grid" id="areas"></div>
+    <h3 class="sub">Secret caves</h3>
+    <p class="note">Four caves hide a little back room, each with a shopkeeper who'd rather you kept quiet about it. Walk the walls and look for a way in.</p>
+    <div class="grid" id="caves"></div>
   </div></div>
 
   <div class="band sect"><div class="wrap split">
@@ -978,6 +982,13 @@ $('areas').innerHTML = [
   ['Hidden rooms','Some walls fade away as you walk up to them. Keep bumping into things.'],
   ['The Ghost Prison','Only the ghosts can send you here. Two minutes, a plateau and some unwelcome company.'],
   ['Regi caves & secret caves','Off the beaten path in the far corners of the map.']
+].map(([t, d]) => `<div class="card spoil" tabindex="0"><div class="hide"><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+$('caves').innerHTML = [
+  ['Union Cave','Sells the terrain seeds (Electric, Grassy, Misty and Psychic Seed) and a <b>Life Orb</b>.'],
+  ['Mt. Mortar','Sells every <b>nature mint</b>, so you can fix a Pokémon&#39;s nature.'],
+  ['Dark Cave','Sells Pokéblocks (Cool, Beauty, Cute, Smart and Tough). Also hides a <b>running shoes upgrade</b>: grab it and you sprint faster for good.'],
+  ['Ice Path','Sells the Red, Yellow and Blue Flutes and the Item Drop, Item Urge, Ability Urge and Reset Urge. The same <b>running shoes upgrade</b> is hidden here too, in case you missed it in Dark Cave.'],
+  ['Mahogany Town','Not a cave, but a tucked-away spot in town hides a <b>Choice Specs</b>.']
 ].map(([t, d]) => `<div class="card spoil" tabindex="0"><div class="hide"><h3>${t}</h3><p>${d}</p></div></div>`).join('');
 $('wishes').innerHTML = [
   ['Blood Boss','wakes a sleeping blood boss'],['HM','use any field move right now'],['Ball','any Poké Ball, even a Blood or Master Ball'],['Egg','an Egg of a random Pokémon'],
