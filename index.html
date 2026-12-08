@@ -452,7 +452,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 <section class="page" id="p-bosses">
   <div class="band"><div class="wrap">
     <h2>Bosses</h2>
-    <p class="lead">From glitchy creepypastas to blood-soaked legends. How to wake and beat the blood bosses is on the <a href="#secrets">Secrets</a> tab.</p>
+    <p class="lead">From glitchy creepypastas to blood-soaked legends and the things that sleep underground. How to wake and beat the blood bosses is on the <a href="#secrets">Secrets</a> tab.</p>
   </div></div>
 
   <div class="band sect"><div class="wrap">
@@ -473,6 +473,38 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
     <div class="grid" id="blood"></div>
     <h3 style="margin-top:22px">The blood gods</h3>
     <p>Sapusaur, Charcolt and Rainer take turns ruling the New Dimension, where AFK trainers sometimes end up. Each chases you its own way: a charge, a zigzag or a lunge. When one touches a player, everyone on the map is pulled into the fight. Throw balls on the map to stun it.</p>
+  </div></div>
+
+  <div class="band sect"><div class="wrap">
+    <h2>Ultra Beasts</h2>
+    <p>Something sleeps beneath a dead town. Nobody goes there on purpose, and nobody is quite sure what disturbs them. Make too much noise up above and the ground starts to shake. Every trainer online freezes, and <b>3 to 5 Ultra Beasts</b> tear out of the earth.</p>
+    <div class="mons" id="ultras"></div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card"><h3>The rampage</h3><ul>
+        <li>They fly straight over everything and go for each other. Two on the same map fight until one runs, and Guzzlord eats the ones it beats.</li>
+        <li>Most rampages last 8 to 20 minutes. Some go on for over half an hour. When it's over, the ones left sink back into the ground and sleep for a while.</li>
+        <li>Every blow shakes the screen and breaks the trees, rocks and people around it. Houses close to a blow turn to <b>rubble</b> and stay that way until the Ghost Guy rebuilds them. Ask him to fix the houses.</li>
+      </ul></div>
+      <div class="card"><h3>Fighting them</h3><ul>
+        <li>Touch one to battle it. Its HP is shared by the whole server, and one trainer can only take so much off it per turn, so bring friends.</li>
+        <li>They're a level above you, boost themselves as they knock your team out, and give big EXP.</li>
+        <li>Bring a beast down and the rest get <b>angry</b>: they come for you, and the rampage runs longer.</li>
+        <li>Standing near a beast when it lands a blow hurts your team even if you're not battling. Lose everyone and you black out.</li>
+        <li>Ordinary balls won't hold them.</li>
+        <li>Everyone who fought one gets loot when it falls or is caught: healing items and Ultra Balls, sometimes trading-card packs, Star Pieces or Blood Ball parts, and once in a while a whole Blood Ball.</li>
+      </ul></div>
+      <div class="card"><h3>Each one its own way</h3><ul>
+        <li><b>Xurkitree</b> puts the lights out, and lightning flashes</li>
+        <li><b>Celesteela</b> sets the sky burning; wild Pokémon may already be burned</li>
+        <li><b>Naganadel</b> leaves a poison haze; wild Pokémon may already be poisoned</li>
+        <li><b>Nihilego</b> takes over someone nearby. Talk to them at your own risk</li>
+        <li><b>Buzzwole</b> pounds the ground</li>
+        <li><b>Pheromosa</b> is too fast to catch on foot. Try a Bicycle</li>
+        <li><b>Stakataka</b> builds walls that block the way for a while</li>
+        <li><b>Blacephalon</b>, <b>Kartana</b> and <b>Guzzlord</b> hit harder and further</li>
+      </ul>
+      <p class="note">Rumor says that when a rampage drags on, something small gets left behind for whoever finds it first.</p></div>
+    </div>
   </div></div>
 
   <div class="band sect"><div class="wrap split">
@@ -1265,6 +1297,7 @@ $('games').innerHTML = [
 
 // bosses
 const mon = (f, n) => `<div class="mon"><img src="img/mon/${f}.png" alt="${n}" loading="lazy">${n}</div>`;
+$('ultras').innerHTML = [['NIHILEGO','Nihilego'],['BUZZWOLE','Buzzwole'],['PHEROMOSA','Pheromosa'],['XURKITREE','Xurkitree'],['CELESTEELA','Celesteela'],['KARTANA','Kartana'],['GUZZLORD','Guzzlord'],['NAGANADEL','Naganadel'],['STAKATAKA','Stakataka'],['BLACEPHALON','Blacephalon']].map(a => mon(...a)).join('');
 $('creepy').innerHTML = [['BURRIEDALIVE','Buried Alive'],['DARKMEW','Dark Mew'],['FOSSEL','Fossel'],['FOSSIL','Fossil'],['MISSIGNO','Missigno'],['GHOST','Ghost'],['DEMON','Demon']].map(a => mon(...a)).join('');
 $('myth').textContent = 'The pool: Mew, Jirachi, Phione, Cresselia, Shaymin, Darkrai, Latios, Latias, Victini, Arceus, Uxie, Mesprit, Azelf, Meloetta, Keldeo, Genesect, Diancie, Hoopa, Volcanion, Magearna, Marshadow, Zeraora, Meltan, Zarude and Pecharunt.';
 $('shadows').innerHTML = [['SHADOWLUGIA','Shadow Lugia'],['ABSOL_SHADOW','Absol'],['TYRANITAR_SHADOW','Tyranitar'],['GYARADOS_SHADOW','Gyarados'],['UMBREON_SHADOW','Umbreon'],['DRAGONITE_SHADOW','Dragonite']].map(a => mon(...a)).join('');
