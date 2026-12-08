@@ -110,6 +110,13 @@ details.rel::after{content:"";display:block;clear:both}
 .chats img{width:100%;image-rendering:pixelated;border-radius:6px;display:block}
 .chats figcaption{font-size:13px;color:var(--soft);margin-top:6px}
 @media(max-width:480px){.chats{grid-template-columns:minmax(0,1fr)}.chats figure:first-child{grid-row:auto}}
+.rib{display:inline-block;flex:none;width:48px;height:48px;background:url(img/ribbons.png) calc(var(--c)*-48px) calc(var(--r)*-48px)/384px 480px no-repeat;image-rendering:pixelated}
+.ribhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}.ribhead h3{margin:0}
+.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.achc{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:12px;padding:12px;height:100%;box-sizing:border-box}
+.achc b{font:700 17px "Pixelify Sans",sans-serif}.achc p{margin:2px 0 0;font-size:15px}
+.ranks4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.ranks4 .card{text-align:center}.ranks4 h3{margin:6px 0 2px}
+@media(max-width:700px){.ranks4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 h3.sub{margin:26px 0 6px}
 .spoil{position:relative;cursor:pointer}
 .spoil .hide{filter:blur(9px);user-select:none;transition:filter .25s}
@@ -147,7 +154,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 </header>
 
 <nav class="tabs" aria-label="Wiki sections"><div class="wrap">
-  <a href="#main">Main Game</a><a href="#online">Online</a><a href="#minigames">Minigames</a><a href="#bosses">Bosses</a><a href="#updates">Updates</a><a href="#tips">Pro Tips</a><a href="#secrets" class="sec">Secrets</a>
+  <a href="#main">Main Game</a><a href="#online">Online</a><a href="#minigames">Minigames</a><a href="#bosses">Bosses</a><a href="#updates">Updates</a><a href="#tips">Pro Tips</a><a href="#ribbons">Achievements</a><a href="#secrets" class="sec">Secrets</a>
 </div></nav>
 
 <main>
@@ -619,6 +626,49 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 </section>
 
 <!-- ============================== SECRETS ============================== -->
+<section class="page" id="p-ribbons">
+  <div class="band"><div class="wrap">
+    <h2>Achievements</h2>
+    <p class="lead">Two kinds of ribbons. <b>Trainer ribbons</b> are yours: earn them while you're online and type <code>\brag</code> in chat to show them off. <b>Pokémon ribbons</b> stick to the Pokémon that earned them, show up on its summary screen and stay on it when you trade it.</p>
+  </div></div>
+
+  <div class="band sect"><div class="wrap">
+    <h2>Trainer ribbons</h2>
+    <p class="note">You need to be logged in online for these to count. Each one is earned once.</p>
+    <div id="ach-player"></div>
+  </div></div>
+
+  <div class="band sect"><div class="wrap">
+    <h2>Pokémon ribbons</h2>
+    <div class="grid">
+      <div class="card"><div class="ribhead"><span class="rib" style="--r:1;--c:7"></span><h3>Bug Boss Ribbon</h3></div>
+        <p><i>"This Pokémon is a Bug Boss!"</i></p>
+        <p>Goes on the <b>Boss</b> bug itself when you catch it in the Bug-Catching Contest. Build a catch chain of 15 and a Boss shows up, or get lucky with the rare surprise Boss.</p></div>
+      <div class="card"><div class="ribhead"><span class="rib" style="--r:4;--c:3"></span><h3>Bug Boss Beater</h3></div>
+        <p><i>"Goes to the Pokémon that beat a Bug Boss Pokémon!"</i></p>
+        <p>Catch a Bug Boss and the Pokémon in the <b>first slot of your party</b> gets this one. Put the Pokémon you want it on up front before you throw.</p></div>
+      <div class="card"><div class="ribhead"><span class="rib" style="--r:8;--c:2"></span><h3>Bug Collection Ribbon</h3></div>
+        <p>Show the bug cataloguer every Bug type from Kanto and Johto. Once his list is full, keep showing him bugs: each visit gives a random prize, and your <b>lead Pokémon</b> gets the ribbon.</p></div>
+      <div class="card"><div class="ribhead"><span class="rib" style="--r:7;--c:7"></span><h3>Footprint Ribbon</h3></div>
+        <p><i>"Awarded to a Pokémon deemed to have a top-quality footprint."</i></p>
+        <p>Find the man who rates footprints (one waits in the National Park). He judges how much a Pokémon loves you, and when it's <b>super friendly</b> he gives it the ribbon. Walk it, battle with it and keep it from fainting.</p></div>
+      <div class="card"><div class="ribhead"><span class="rib" style="--r:9;--c:0"></span><h3>National Ribbon</h3></div>
+        <p><i>"Awarded for overcoming all difficult challenges."</i></p>
+        <p>Every <b>Shadow Pokémon</b> gets this when you purify it and it opens the door to its heart.</p></div>
+    </div>
+
+    <h3 class="sub">Contest ribbons</h3>
+    <p>Win a Pokémon Contest and the Pokémon gets that contest's ribbon. There are five ribbon contests: <b>Cool, Beauty, Cute, Smart</b> and <b>Tough</b>, each with four ranks. A Pokémon has to win a rank before it can enter the next one, so each Pokémon can collect all 20.</p>
+    <div class="ranks4">
+      <div class="card"><span class="rib" style="--r:5;--c:0"></span><h3>Normal Rank</h3><p class="note">e.g. Johto Cool Ribbon</p></div>
+      <div class="card"><span class="rib" style="--r:5;--c:2"></span><h3>Super Rank</h3><p class="note">needs the Normal ribbon</p></div>
+      <div class="card"><span class="rib" style="--r:5;--c:5"></span><h3>Hyper Rank</h3><p class="note">needs the Super ribbon</p></div>
+      <div class="card"><span class="rib" style="--r:6;--c:0"></span><h3>Master Rank</h3><p class="note">needs the Hyper ribbon</p></div>
+    </div>
+    <p class="note" style="margin-top:10px">Raise a Pokémon's Cool, Beauty, Cute, Smart and Tough condition to score higher. The Sheen contest is just for fun and gives no ribbon.</p>
+  </div></div>
+</section>
+
 <section class="page" id="p-secrets">
   <div class="band"><div class="wrap">
     <h2>Secrets</h2>
@@ -1308,8 +1358,89 @@ document.querySelectorAll('.spr').forEach(el => {
   im.src = el.dataset.src;
 });
 
+// achievements: [name, description, row, col, tip]; ribbon icons are a 32px grid in img/ribbons.png
+const ACH = [
+  ['Story & battles', [
+    ['True Champion', 'Defeated Red on Mt. Silver', 3, 7],
+    ["Momma's Boy", "Defeated Red's mother on Mt. Silver", 3, 3],
+    ['Elite Conqueror', 'Defeated the Elite Four 10 times', 0, 7],
+    ["Giovanni's Ruin", "Fought and defeated Team Rocket's boss, Giovanni", 0, 2],
+    ['Team Recruit', 'Joined the ranks of Team Rocket', 0, 5],
+    ['Flute Finder', 'Found the Poké Flute', 1, 2],
+    ['Myth Seeker', 'Found a mythical Pokémon in the wild', 2, 7],
+  ]],
+  ['Pokédex & collecting', [
+    ['Kanto Watcher', 'Seen every Pokémon in the Kanto Pokédex', 8, 2],
+    ['Kanto Collector', 'Caught every Pokémon in the Kanto Pokédex', 8, 3],
+    ['Johto Watcher', 'Seen every Pokémon in the Johto Pokédex', 8, 4],
+    ['Johto Collector', 'Caught every Pokémon in the Johto Pokédex', 8, 5],
+    ['World Watcher', 'Seen every Pokémon in the National Pokédex', 8, 6],
+    ['World Collector', 'Caught every Pokémon in the National Pokédex', 8, 7],
+    ['Hatchery Hero', 'Hatched 100 Eggs', 7, 3],
+    ['Storage Tycoon', 'Expanded Pokémon storage to the maximum of 100 boxes', 9, 0],
+    ['Fashionista', 'Owned every player skin', 3, 4],
+    ['Plip Lucky', 'Caught a Pokémon with a Plip Ball', 1, 3],
+  ]],
+  ['Online & bosses', [
+    ['Boss Slayer', 'Helped defeat a world boss', 1, 7],
+    ['Legend Tamer', 'Caught a world boss Pokémon', 2, 3],
+    ['Shadow Hunter', 'Was online when a Scavenger Hunt was completed', 4, 6],
+    ['Race Winner', "Caught the Scavenger Hunt's boss", 6, 1],
+    ['All Hail the King', 'Became the King of the Hill', 8, 0],
+    ['King Reigns Supreme', 'Reached 100 wins as the King of the Hill', 8, 1],
+    ["Ghost's Best Friend", "Became the Ghost Guy's best friend", 3, 6],
+    ['Spooky Ribbon', 'Asked the Ghost Guy for a ribbon, and he said yes', 5, 1],
+    ['Admin Encounter', 'Crossed paths with a server admin in the chat', 0, 3],
+    ['Nice Try', "Tried to use an admin-only command that wasn't theirs to use", 9, 3],
+  ]],
+  ['Market & auctions', [
+    ['Big Spender', 'Spent 100 tokens on the player market', 4, 3],
+    ['Whale', 'Spent 1,000 tokens on the player market', 4, 7],
+    ['High Bidder', 'Spent 100 tokens at the auction house', 5, 3],
+    ['Auction Baron', 'Spent 1,000 tokens at the auction house', 5, 7],
+    ['Merchant', 'Sold 10 Pokémon on the player market', 6, 3],
+    ['Trade Master', 'Sold 100 Pokémon on the player market', 6, 7],
+  ]],
+  ['Minigames', [
+    ['Bug Contest Ace', "Placed in the Bug-Catching Contest's all-time top 10", 9, 2],
+    ['Lake Legend', "Placed in the Lake of Rage Fishing Contest's all-time top 10", 9, 4],
+    ['Golden Card', 'Won a shiny card in a Triple Triad battle', 7, 7],
+    ['Card Duelist', 'Won a card duel', 3, 0],
+    ['Card Elite Victor', 'Defeated the card-dueling Elite Four', 7, 5],
+    ['One in 2,000', 'Pulled a Black & Red holo card from a booster pack', 6, 4],
+    ['Shadow Jackpot', 'Got 3 Shadow Lugia cards in a row on the Card Slots', 5, 5],
+    ['Holiday Jackpot', 'Got 3 holiday cards in a row on the Card Slots', 6, 6],
+    ['Green Jackpot', 'Lined up three Green 7s at the Game Corner', 9, 1],
+    ['Pinball Wizard', 'Scored 100,000,000 points or more on a pinball table', 5, 4],
+    ['Billion Bumper', 'Scored 1,000,000,000 points or more on a pinball table', 5, 6],
+    ['Cops & Robbers', 'Played the Cops and Robbers minigame', 7, 2],
+  ]],
+  ['Creepypastas', [
+    ['Something Is Wrong', 'Encountered one of the creepy world bosses for the first time', 0, 0],
+    ['Laid to Rest', 'Delivered the finishing blow to Buried Alive', 0, 1],
+    ['Erased', 'Delivered the finishing blow to Dark Mew', 0, 4],
+    ['Redug', 'Delivered the finishing blow to Fossel', 0, 6],
+    ['Reburied', 'Delivered the finishing blow to Fossil', 1, 0],
+    ['000', 'Delivered the finishing blow to Missigno', 1, 1],
+    ['Named at Last', 'Delivered the finishing blow to Ghost', 1, 4],
+  ]],
+];
+// secret ones: blurred until tapped
+const ACH_SECRET = [
+  ['Wish Upon a Star', 'Made a wish on Blood Jirachi', 6, 5, 'Wish for a ribbon and this one comes first. Wish again for others you don\'t have yet.'],
+  ['Keep Silent', 'Never tell anyone how you got this', 6, 2, 'How? Nobody is telling.'],
+];
+{
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const card = ([n, d, r, c, tip]) => `<div class="achc"><span class="rib" style="--r:${r};--c:${c}"></span><div><b>${esc(n)}</b><p>${esc(d)}</p>${tip ? `<p class="note">${esc(tip)}</p>` : ''}</div></div>`;
+  let h = '', total = ACH_SECRET.length;
+  ACH.forEach(([g, list]) => { total += list.length; h += `<h3 class="sub">${g}</h3><div class="achs">${list.map(card).join('')}</div>`; });
+  h += `<h3 class="sub">Secret ribbons</h3><div class="achs">${ACH_SECRET.map(a => `<div class="spoil" tabindex="0"><div class="hide">${card(a)}</div></div>`).join('')}</div>`;
+  $('ach-player').innerHTML = `<p><b>${total}</b> trainer ribbons so far.</p>` + h;
+}
+
 // routing
-const pages = ['main','online','minigames','bosses','updates','tips','secrets','credits'];
+const pages = ['main','online','minigames','bosses','updates','tips','ribbons','secrets','credits'];
 const go = () => {
   const h = location.hash.slice(1), cur = pages.includes(h) ? h : 'main';
   pages.forEach(p => $('p-' + p).classList.toggle('on', p === cur));
